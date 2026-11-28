@@ -1,0 +1,12 @@
+{
+  // Skills and docs are prose for a model and for people. Wrap is a choice,
+  // tables and quoted prompts run long, so line length is not linted.
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD024": { "siblings_only": true },
+    "MD033": false,
+    "MD041": false
+  },
+  "ignores": ["node_modules/**", "evals/**/results/**"]
+}

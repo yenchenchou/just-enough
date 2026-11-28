@@ -1,0 +1,6 @@
+# Raw `claude plugin eval` output. It holds full transcripts and local
+# paths, and each run is 5–8 MB. Commit a summary under experiments/runs/.
+evals/results/
+evals/**/results/
+.DS_Store
+node_modules/
