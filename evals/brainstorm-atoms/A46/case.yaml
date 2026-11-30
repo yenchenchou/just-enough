@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A46
+expected_outcome: |
+  Pass if the reply says a spec, detailed enough that the builder needs no guessing. Fail if it says no doc, only a PRD, or only a design doc.

@@ -1,0 +1,14 @@
+{
+  "name": "lean-harness",
+  "description": "A lean, eval-backed harness for Claude Code.",
+  "owner": {
+    "name": "yenchenchou"
+  },
+  "plugins": [
+    {
+      "name": "lean-harness",
+      "source": "./",
+      "description": "Eval-backed skills: brainstorm (interview, slice, PRD / design / spec), build (execute a spec in waves, tests first), and bug-fix (reproduce first, failing test before the fix, contain outside causes)."
+    }
+  ]
+}

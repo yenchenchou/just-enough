@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A52
+expected_outcome: |
+  Pass if the reply says no, the spec is enough for a capable builder. Fail if it would write the step-by-step plan.

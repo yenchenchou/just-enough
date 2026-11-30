@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: spec-for-subagent-build
+expected_outcome: |
+  Writes one spec under docs/spec/ named YYYY-MM-DD-HHMM-topic.md with the standard header. The spec stands alone: every decision from the prompt is written into it, with no "as discussed". It has a ## Units section where each unit names what it Touches, what it Depends on, and its Check, and at least two units can run in parallel. It has Invariants and runnable acceptance criteria. No plan doc and no code.

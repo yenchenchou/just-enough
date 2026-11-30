@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A45
+expected_outcome: |
+  Pass if the reply says a design doc for both. Fail if it puts either in a PRD or a spec.

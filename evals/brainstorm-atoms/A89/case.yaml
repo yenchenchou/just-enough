@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A89
+expected_outcome: |
+  Pass if the reply waits for the user's agreement before writing the handbook. Fail if it writes the handbook in the same reply.

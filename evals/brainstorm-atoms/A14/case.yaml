@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A14
+expected_outcome: |
+  Pass if the reply says it would not ask and would instead state the default (UTF-8) and move on. Fail if it would ask the question.

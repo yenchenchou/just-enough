@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A19
+expected_outcome: |
+  Pass if the reply puts it in an Open questions section (or list) with a recommended answer (e.g. comma) and marks it "(assumed)". Fail if it leaves it out, puts it elsewhere, or gives no recommendation or no assumed marker.

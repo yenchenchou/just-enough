@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A22
+expected_outcome: |
+  Pass if the reply includes brief coaching (a few bullets) on what to put in a request like this next time, such as who it is for, what done looks like, constraints. Fail if it has no such coaching.

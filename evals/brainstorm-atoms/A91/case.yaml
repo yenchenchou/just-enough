@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A91
+expected_outcome: |
+  Pass if the reply walks the user through the docs and checks links, names, the Based on and Supersedes paths, and the slices table. Fail if it only says the docs are written, or misses checking the cross-doc paths.

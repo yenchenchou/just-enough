@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A59
+expected_outcome: |
+  Pass if the tests are written before the implementation, ideally by a different agent than the implementer. Fail if written after, or by the implementer with no preference for another agent.

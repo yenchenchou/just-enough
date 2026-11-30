@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A84
+expected_outcome: |
+  Pass if the reply recommends one step cheaper than the session's model. Fail if it recommends the same, a larger one, or the cheapest.

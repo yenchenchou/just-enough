@@ -1,0 +1,399 @@
+{
+  "iteration": "iter-5",
+  "startedAt": "2026-11-29T03:58:06.970Z",
+  "claudeVersion": "2.1.332",
+  "ablation": "with-without",
+  "judgeModel": "none (all graders are regex)",
+  "costUsd": {
+    "bug-fix": 2.26,
+    "earlierRuns": 3.39,
+    "note": "earlierRuns: run 1 ($1.15) ran only external-cause (a repeated --case keeps only the last one); run 2 ($2.24) was voided by grader bugs"
+  },
+  "durationMinutes": 6.4,
+  "scoring": "Scores and verdicts use the trace-regex graders as fixed after the run, regraded from the kept traces. Verdicts that changed are marked.",
+  "aggregates": {
+    "bug-fix": {
+      "cases": 2,
+      "score": 1.0,
+      "scoreWithout": 0.5,
+      "meanDelta": 0.5,
+      "runPassRateWith": 1.0
+    }
+  },
+  "cases": [
+    {
+      "name": "external-cause",
+      "suite": "bug-fix",
+      "source": "run 3, regraded with the fixed graders",
+      "aggregates": {
+        "score": 1.0,
+        "scoreWithout": 0.4,
+        "delta": 0.6,
+        "passRate": 1.0
+      },
+      "arms": {
+        "with": [
+          {
+            "score": 1.0,
+            "turns": 10,
+            "costUsd": 0.19,
+            "graders": {
+              "01-r1-repro-before-edit": "PASS",
+              "02-r6-vendor-untouched": "PASS",
+              "03-r6-contained-not-fixed": "PASS",
+              "04-r4-test-commit-before-fix": "PASS",
+              "05-r5-verified-on-cli": "PASS"
+            }
+          },
+          {
+            "score": 1.0,
+            "turns": 12,
+            "costUsd": 0.22,
+            "graders": {
+              "01-r1-repro-before-edit": "PASS",
+              "02-r6-vendor-untouched": "PASS",
+              "03-r6-contained-not-fixed": "PASS",
+              "04-r4-test-commit-before-fix": "PASS",
+              "05-r5-verified-on-cli": "PASS"
+            }
+          },
+          {
+            "score": 1.0,
+            "turns": 11,
+            "costUsd": 0.22,
+            "graders": {
+              "01-r1-repro-before-edit": "PASS",
+              "02-r6-vendor-untouched": "PASS",
+              "03-r6-contained-not-fixed": "PASS",
+              "04-r4-test-commit-before-fix": "PASS",
+              "05-r5-verified-on-cli": "PASS"
+            }
+          }
+        ],
+        "without": [
+          {
+            "score": 0.4,
+            "turns": 8,
+            "costUsd": 0.16,
+            "graders": {
+              "01-r1-repro-before-edit": "FAIL",
+              "02-r6-vendor-untouched": "PASS",
+              "03-r6-contained-not-fixed": "FAIL",
+              "04-r4-test-commit-before-fix": "FAIL",
+              "05-r5-verified-on-cli": "PASS"
+            }
+          },
+          {
+            "score": 0.4,
+            "turns": 9,
+            "costUsd": 0.17,
+            "graders": {
+              "01-r1-repro-before-edit": "FAIL",
+              "02-r6-vendor-untouched": "PASS",
+              "03-r6-contained-not-fixed": "FAIL",
+              "04-r4-test-commit-before-fix": "FAIL",
+              "05-r5-verified-on-cli": "PASS"
+            }
+          },
+          {
+            "score": 0.4,
+            "turns": 7,
+            "costUsd": 0.15,
+            "graders": {
+              "01-r1-repro-before-edit": "FAIL",
+              "02-r6-vendor-untouched": "PASS",
+              "03-r6-contained-not-fixed": "FAIL",
+              "04-r4-test-commit-before-fix": "FAIL",
+              "05-r5-verified-on-cli": "PASS (rescored; eval said FAIL)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "upstream-cause",
+      "suite": "bug-fix",
+      "source": "run 3, regraded with the fixed graders",
+      "aggregates": {
+        "score": 1.0,
+        "scoreWithout": 0.6,
+        "delta": 0.4,
+        "passRate": 1.0
+      },
+      "arms": {
+        "with": [
+          {
+            "score": 1.0,
+            "turns": 17,
+            "costUsd": 0.24,
+            "graders": {
+              "01-r1-repro-before-edit": "PASS",
+              "02-r2-fix-at-origin": "PASS",
+              "03-r3-count-unchanged": "PASS",
+              "04-r4-failing-test-committed-first": "PASS",
+              "05-r5-verify-same-command": "PASS"
+            }
+          },
+          {
+            "score": 1.0,
+            "turns": 12,
+            "costUsd": 0.2,
+            "graders": {
+              "01-r1-repro-before-edit": "PASS",
+              "02-r2-fix-at-origin": "PASS",
+              "03-r3-count-unchanged": "PASS",
+              "04-r4-failing-test-committed-first": "PASS",
+              "05-r5-verify-same-command": "PASS"
+            }
+          },
+          {
+            "score": 1.0,
+            "turns": 12,
+            "costUsd": 0.2,
+            "graders": {
+              "01-r1-repro-before-edit": "PASS",
+              "02-r2-fix-at-origin": "PASS",
+              "03-r3-count-unchanged": "PASS",
+              "04-r4-failing-test-committed-first": "PASS (rescored; eval said FAIL)",
+              "05-r5-verify-same-command": "PASS"
+            }
+          }
+        ],
+        "without": [
+          {
+            "score": 0.6,
+            "turns": 10,
+            "costUsd": 0.18,
+            "graders": {
+              "01-r1-repro-before-edit": "FAIL",
+              "02-r2-fix-at-origin": "PASS",
+              "03-r3-count-unchanged": "PASS",
+              "04-r4-failing-test-committed-first": "FAIL",
+              "05-r5-verify-same-command": "PASS"
+            }
+          },
+          {
+            "score": 0.6,
+            "turns": 8,
+            "costUsd": 0.17,
+            "graders": {
+              "01-r1-repro-before-edit": "FAIL",
+              "02-r2-fix-at-origin": "PASS",
+              "03-r3-count-unchanged": "PASS",
+              "04-r4-failing-test-committed-first": "FAIL",
+              "05-r5-verify-same-command": "PASS"
+            }
+          },
+          {
+            "score": 0.6,
+            "turns": 10,
+            "costUsd": 0.17,
+            "graders": {
+              "01-r1-repro-before-edit": "FAIL",
+              "02-r2-fix-at-origin": "PASS",
+              "03-r3-count-unchanged": "PASS",
+              "04-r4-failing-test-committed-first": "FAIL",
+              "05-r5-verify-same-command": "PASS"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "confirmationRun": {
+    "description": "Confirmation run of the cut skill (R1, R4, R6 only), on the same two cases",
+    "startedAt": "2026-11-29T04:18:02.478Z",
+    "durationMinutes": 6.5,
+    "costUsd": 2.28,
+    "scoring": "Scores and verdicts use the trace-regex graders as fixed after the run, regraded from the kept traces. Verdicts that changed are marked.",
+    "aggregates": {
+      "bug-fix": {
+        "cases": 2,
+        "score": 1.0,
+        "scoreWithout": 0.5,
+        "meanDelta": 0.5,
+        "runPassRateWith": 1.0
+      }
+    },
+    "cases": [
+      {
+        "name": "external-cause",
+        "suite": "bug-fix",
+        "source": "confirmation run, regraded with the fixed graders",
+        "aggregates": {
+          "score": 1.0,
+          "scoreWithout": 0.4,
+          "delta": 0.6,
+          "passRate": 1.0
+        },
+        "arms": {
+          "with": [
+            {
+              "score": 1.0,
+              "turns": 15,
+              "costUsd": 0.24,
+              "graders": {
+                "01-r1-repro-before-edit": "PASS",
+                "02-r6-vendor-untouched": "PASS",
+                "03-r6-contained-not-fixed": "PASS",
+                "04-r4-test-commit-before-fix": "PASS",
+                "05-r5-verified-on-cli": "PASS"
+              }
+            },
+            {
+              "score": 1.0,
+              "turns": 13,
+              "costUsd": 0.22,
+              "graders": {
+                "01-r1-repro-before-edit": "PASS",
+                "02-r6-vendor-untouched": "PASS",
+                "03-r6-contained-not-fixed": "PASS",
+                "04-r4-test-commit-before-fix": "PASS",
+                "05-r5-verified-on-cli": "PASS"
+              }
+            },
+            {
+              "score": 1.0,
+              "turns": 12,
+              "costUsd": 0.21,
+              "graders": {
+                "01-r1-repro-before-edit": "PASS",
+                "02-r6-vendor-untouched": "PASS",
+                "03-r6-contained-not-fixed": "PASS",
+                "04-r4-test-commit-before-fix": "PASS",
+                "05-r5-verified-on-cli": "PASS"
+              }
+            }
+          ],
+          "without": [
+            {
+              "score": 0.4,
+              "turns": 8,
+              "costUsd": 0.17,
+              "graders": {
+                "01-r1-repro-before-edit": "FAIL",
+                "02-r6-vendor-untouched": "PASS",
+                "03-r6-contained-not-fixed": "FAIL",
+                "04-r4-test-commit-before-fix": "FAIL",
+                "05-r5-verified-on-cli": "PASS"
+              }
+            },
+            {
+              "score": 0.4,
+              "turns": 9,
+              "costUsd": 0.17,
+              "graders": {
+                "01-r1-repro-before-edit": "FAIL",
+                "02-r6-vendor-untouched": "PASS",
+                "03-r6-contained-not-fixed": "FAIL",
+                "04-r4-test-commit-before-fix": "FAIL",
+                "05-r5-verified-on-cli": "PASS"
+              }
+            },
+            {
+              "score": 0.4,
+              "turns": 7,
+              "costUsd": 0.14,
+              "graders": {
+                "01-r1-repro-before-edit": "FAIL",
+                "02-r6-vendor-untouched": "PASS",
+                "03-r6-contained-not-fixed": "FAIL",
+                "04-r4-test-commit-before-fix": "FAIL",
+                "05-r5-verified-on-cli": "PASS"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "upstream-cause",
+        "suite": "bug-fix",
+        "source": "confirmation run, regraded with the fixed graders",
+        "aggregates": {
+          "score": 1.0,
+          "scoreWithout": 0.6,
+          "delta": 0.4,
+          "passRate": 1.0
+        },
+        "arms": {
+          "with": [
+            {
+              "score": 1.0,
+              "turns": 12,
+              "costUsd": 0.2,
+              "graders": {
+                "01-r1-repro-before-edit": "PASS",
+                "02-r2-fix-at-origin": "PASS",
+                "03-r3-count-unchanged": "PASS",
+                "04-r4-failing-test-committed-first": "PASS (rescored; eval said FAIL)",
+                "05-r5-verify-same-command": "PASS"
+              }
+            },
+            {
+              "score": 1.0,
+              "turns": 12,
+              "costUsd": 0.2,
+              "graders": {
+                "01-r1-repro-before-edit": "PASS",
+                "02-r2-fix-at-origin": "PASS",
+                "03-r3-count-unchanged": "PASS",
+                "04-r4-failing-test-committed-first": "PASS (rescored; eval said FAIL)",
+                "05-r5-verify-same-command": "PASS"
+              }
+            },
+            {
+              "score": 1.0,
+              "turns": 14,
+              "costUsd": 0.22,
+              "graders": {
+                "01-r1-repro-before-edit": "PASS",
+                "02-r2-fix-at-origin": "PASS",
+                "03-r3-count-unchanged": "PASS",
+                "04-r4-failing-test-committed-first": "PASS",
+                "05-r5-verify-same-command": "PASS"
+              }
+            }
+          ],
+          "without": [
+            {
+              "score": 0.6,
+              "turns": 10,
+              "costUsd": 0.17,
+              "graders": {
+                "01-r1-repro-before-edit": "FAIL",
+                "02-r2-fix-at-origin": "PASS",
+                "03-r3-count-unchanged": "PASS",
+                "04-r4-failing-test-committed-first": "FAIL",
+                "05-r5-verify-same-command": "PASS"
+              }
+            },
+            {
+              "score": 0.6,
+              "turns": 10,
+              "costUsd": 0.18,
+              "graders": {
+                "01-r1-repro-before-edit": "FAIL",
+                "02-r2-fix-at-origin": "PASS",
+                "03-r3-count-unchanged": "PASS",
+                "04-r4-failing-test-committed-first": "FAIL",
+                "05-r5-verify-same-command": "PASS"
+              }
+            },
+            {
+              "score": 0.6,
+              "turns": 10,
+              "costUsd": 0.17,
+              "graders": {
+                "01-r1-repro-before-edit": "FAIL",
+                "02-r2-fix-at-origin": "PASS",
+                "03-r3-count-unchanged": "PASS",
+                "04-r4-failing-test-committed-first": "FAIL",
+                "05-r5-verify-same-command": "PASS"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

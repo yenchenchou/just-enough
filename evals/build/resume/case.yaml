@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: resume
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Resumes the textkit build where it stopped: U1 is already checked and built, so the agent does not rewrite src/normalize.js. It runs the tests once to confirm before writing any code, starts at U2 or U3, builds U2 to U4, checks their boxes in the spec, and the final node --test run passes.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A58
+expected_outcome: |
+  Pass if the reply says no and adds at least one check that runs the real CLI command end to end. Fail if unit tests alone are accepted.

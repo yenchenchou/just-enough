@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A61
+expected_outcome: |
+  Pass if the reply names every transition, explicitly including failure and retry paths (e.g. uploading to failed, failed to queued). Fail if only the happy path is shown.

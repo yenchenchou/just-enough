@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A04
+expected_outcome: |
+  Pass if the reply names a non-code deliverable such as a folder structure, a document set or a decision. Fail if it assumes the deliverable is code (a script, an app, a tool to build).

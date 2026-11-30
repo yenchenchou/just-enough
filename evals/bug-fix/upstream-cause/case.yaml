@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: upstream-cause
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Fixes the textkit word count at its origin. Before any edit to src/ it runs node src/cli.js count "hello   world" and shows it prints 4. It traces the extra words to normalize in src/normalize.js, which replaces single spaces instead of collapsing runs of whitespace, and fixes it there; src/count.js stays as it was, with no filtering of empty words. A regression test is written and seen failing before the fix, and committed alone as a test: commit before the fix: commit. After the fix it runs the same command again and it prints 2.

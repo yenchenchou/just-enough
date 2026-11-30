@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A64
+expected_outcome: |
+  Pass if the heading is "## Units" and the reply ties it to a build by helper agents with nobody watching. Fail if another heading (e.g. Tasks, Plan, Steps) is used.

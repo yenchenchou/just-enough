@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A57
+expected_outcome: |
+  Pass if the heading is "## Acceptance criteria" and the example is a runnable check against the real result (not "it compiles" or "tests pass"). Fail otherwise.

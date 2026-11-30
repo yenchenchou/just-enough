@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A23
+expected_outcome: |
+  Pass if the reply also asks the most important group of questions in the same reply, so work continues. Fail if it stops after the coaching without asking any questions.

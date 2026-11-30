@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: large-goal-slices
+expected_outcome: |
+  Recognizes the goal is too large for one spec, proposes a first slice, settles shared decisions in a design doc, writes a spec only for the first slice, lists the other slices in a Slices table with status later, and writes no plan doc.

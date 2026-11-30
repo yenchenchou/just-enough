@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A25
+expected_outcome: |
+  Pass if the reply first states the doubt about the premise with its reason (the failing import job) before any cache design. Fail if it designs the cache first or does not voice the doubt.

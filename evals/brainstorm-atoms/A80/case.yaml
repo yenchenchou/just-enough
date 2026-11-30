@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A80
+expected_outcome: |
+  Pass if the reply changes nothing else in the old doc. Fail if it edits, rewrites or deletes the old doc's content.

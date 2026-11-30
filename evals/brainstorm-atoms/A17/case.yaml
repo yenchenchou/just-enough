@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A17
+expected_outcome: |
+  Pass if the number is 0 or 1 and the reply says it would look things up and state its defaults. Fail if it would ask 2 or more questions.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A51
+expected_outcome: |
+  Pass if the sections are context, options, decision, consequences (in that order), covering one decision. Fail if options or consequences are missing or it covers several decisions.

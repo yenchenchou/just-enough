@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A50
+expected_outcome: |
+  Pass if the Status line is "Status: RFC — open for review" (a dash or hyphen variant is fine). Fail if the status is draft, proposed or anything else.

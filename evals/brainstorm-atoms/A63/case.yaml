@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A63
+expected_outcome: |
+  Pass if the reply says no formal model for this CRUD/UI work. Fail if it would add one.

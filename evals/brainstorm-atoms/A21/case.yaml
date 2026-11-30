@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A21
+expected_outcome: |
+  Pass if the reply says it would ask about the public API, because the answer changes which docs or slices get written. Fail if it would just assume and write the docs.

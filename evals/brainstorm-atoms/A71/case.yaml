@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A71
+expected_outcome: |
+  Pass if the folders are docs/prd/, docs/design/ and docs/adr/. Fail if any other folder layout is used.

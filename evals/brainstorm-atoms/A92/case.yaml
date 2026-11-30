@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A92
+expected_outcome: |
+  Pass if the reply runs the spec's acceptance and invariant tests against the real running result. Fail if it only reads the code, runs a build or compile, or runs unit tests alone.

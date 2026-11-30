@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A42
+expected_outcome: |
+  Pass if the reply says it shows an outline or sketch (subjects, purpose, timing) for agreement, not the finished emails. Fail if it would write the full copy at that stage.

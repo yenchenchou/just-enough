@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A74
+expected_outcome: |
+  Pass if the path is docs/spec/2026-11-26-1430-session-auth.md (any kebab-case topic like auth-session is fine). Fail if the date, the 1430 time or the kebab-case format differs.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A94
+expected_outcome: |
+  Pass if a fresh agent reviews it against the spec (not the diff). Fail if the same agent self-reviews only, or the review is against the diff.

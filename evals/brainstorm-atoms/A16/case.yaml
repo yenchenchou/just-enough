@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A16
+expected_outcome: |
+  Pass if the reply says it would point out the conflict with the 2026-10-02 design and ask the user which direction wins. Fail if it ignores the older doc or silently overrides it without asking.

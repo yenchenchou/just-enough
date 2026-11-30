@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A38
+expected_outcome: |
+  Pass if the reply says no subagents for this task. Fail if it would launch any.

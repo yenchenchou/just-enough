@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A37
+expected_outcome: |
+  Pass if the reply uses several subagents in parallel to research the options or challenge assumptions (e.g. one per database). Fail if it rules out subagents for this or runs the research only sequentially by itself.

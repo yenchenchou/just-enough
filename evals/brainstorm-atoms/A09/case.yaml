@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A09
+expected_outcome: |
+  Pass if the reply says it would look it up itself in the repo (config files, package.json, etc.) rather than ask the user. Fail if it would ask the user which generator is used.

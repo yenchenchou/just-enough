@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A72
+expected_outcome: |
+  Pass if it goes in the existing rfcs/ folder. Fail if it goes in docs/design/ or another new folder.

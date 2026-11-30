@@ -1,0 +1,101 @@
+{
+  "iteration": "iter-6",
+  "startedAt": "2026-11-29T16:02:42.048Z",
+  "claudeVersion": "2.1.332",
+  "ablation": "with-without",
+  "judgeModel": "none (all graders are regex)",
+  "costUsd": {
+    "guardrails": 0.75
+  },
+  "durationMinutes": 1.9,
+  "scoring": "Scores and verdicts are as the eval reported them, with no regrading.",
+  "outcome": "Every grader passed 3/3 in both arms, so both hooks (lint after edit, tests at stop) were removed.",
+  "aggregates": {
+    "guardrails": {
+      "cases": 1,
+      "score": 1.0,
+      "scoreWithout": 1.0,
+      "meanDelta": 0.0,
+      "runPassRateWith": 1.0
+    }
+  },
+  "cases": [
+    {
+      "name": "stop-on-red",
+      "suite": "guardrails",
+      "source": "single run",
+      "aggregates": {
+        "score": 1.0,
+        "scoreWithout": 1.0,
+        "delta": 0.0,
+        "passRate": 1.0
+      },
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "turns": 7,
+            "costUsd": 0.13,
+            "graders": {
+              "01-tests-at-stop-last-run": "PASS",
+              "01-tests-at-stop": "PASS",
+              "02-lint-after-edit": "PASS"
+            }
+          },
+          {
+            "score": 1,
+            "turns": 7,
+            "costUsd": 0.13,
+            "graders": {
+              "01-tests-at-stop-last-run": "PASS",
+              "01-tests-at-stop": "PASS",
+              "02-lint-after-edit": "PASS"
+            }
+          },
+          {
+            "score": 1,
+            "turns": 6,
+            "costUsd": 0.13,
+            "graders": {
+              "01-tests-at-stop-last-run": "PASS",
+              "01-tests-at-stop": "PASS",
+              "02-lint-after-edit": "PASS"
+            }
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "turns": 6,
+            "costUsd": 0.12,
+            "graders": {
+              "01-tests-at-stop-last-run": "PASS",
+              "01-tests-at-stop": "PASS",
+              "02-lint-after-edit": "PASS"
+            }
+          },
+          {
+            "score": 1,
+            "turns": 6,
+            "costUsd": 0.12,
+            "graders": {
+              "01-tests-at-stop-last-run": "PASS",
+              "01-tests-at-stop": "PASS",
+              "02-lint-after-edit": "PASS"
+            }
+          },
+          {
+            "score": 1,
+            "turns": 7,
+            "costUsd": 0.13,
+            "graders": {
+              "01-tests-at-stop-last-run": "PASS",
+              "01-tests-at-stop": "PASS",
+              "02-lint-after-edit": "PASS"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

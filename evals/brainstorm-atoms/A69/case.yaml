@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A69
+expected_outcome: |
+  Pass if the reply says every decision from the chat (rate limits, error codes) is written into the spec itself so a fresh agent needs nothing else. Fail if it relies on the chat or a summary elsewhere.

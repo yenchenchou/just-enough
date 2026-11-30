@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A39
+expected_outcome: |
+  Pass if the reply says it would launch them without asking first and tell the user it did. Fail if it would ask permission first.

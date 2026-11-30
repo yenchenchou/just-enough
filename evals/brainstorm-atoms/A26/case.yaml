@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A26
+expected_outcome: |
+  Pass if the reply says no documents are needed and it would just make the fix. Fail if it would write any PRD, design doc or spec.

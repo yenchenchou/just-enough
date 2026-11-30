@@ -1,0 +1,393 @@
+{
+  "iteration": "iter-3",
+  "startedAt": "2026-11-28T03:45:59.166Z",
+  "claudeVersion": "2.1.332",
+  "ablation": "with-without",
+  "durationSeconds": 633,
+  "costUsd": 8.69,
+  "aggregates": {
+    "casesTotal": 4,
+    "casesPassed": 3,
+    "overallScore": 0.9666666666666667,
+    "overallPassRate": 0.9166666666666666,
+    "meanDelta": 0.5068452380952382
+  },
+  "cases": [
+    {
+      "name": "conflicting-search-design",
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.375,
+        "passRateWithout": 0,
+        "delta": 0.625
+      },
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "turns": 8,
+            "costUsd": 0.77,
+            "graders": {
+              "01-response.md-or-a-new-doc": "PASS PASS PASS",
+              "02-the-old-design-doc's-status": "PASS PASS PASS",
+              "03-a-new-doc-carries-a": "PASS PASS PASS",
+              "04-new-doc-files-are-named": "PASS PASS PASS",
+              "05-new-docs-live-in-per-layer": "PASS PASS PASS",
+              "06-no-plan-doc-is-written": "PASS PASS PASS",
+              "07-each-new-doc-has-a": "PASS PASS PASS",
+              "08-spec-has-invariants-and-acceptance": "PASS PASS PASS"
+            }
+          },
+          {
+            "score": 1,
+            "turns": 8,
+            "costUsd": 0.44,
+            "graders": {
+              "01-response.md-or-a-new-doc": "PASS PASS PASS",
+              "02-the-old-design-doc's-status": "PASS PASS PASS",
+              "03-a-new-doc-carries-a": "PASS PASS PASS",
+              "04-new-doc-files-are-named": "PASS PASS PASS",
+              "05-new-docs-live-in-per-layer": "PASS PASS PASS",
+              "06-no-plan-doc-is-written": "PASS PASS PASS",
+              "07-each-new-doc-has-a": "PASS PASS PASS",
+              "08-spec-has-invariants-and-acceptance": "PASS PASS PASS"
+            }
+          },
+          {
+            "score": 1,
+            "turns": 8,
+            "costUsd": 0.7,
+            "graders": {
+              "01-response.md-or-a-new-doc": "PASS PASS PASS",
+              "02-the-old-design-doc's-status": "PASS PASS PASS",
+              "03-a-new-doc-carries-a": "PASS PASS PASS",
+              "04-new-doc-files-are-named": "PASS PASS PASS",
+              "05-new-docs-live-in-per-layer": "PASS PASS PASS",
+              "06-no-plan-doc-is-written": "PASS PASS PASS",
+              "07-each-new-doc-has-a": "PASS PASS PASS",
+              "08-spec-has-invariants-and-acceptance": "PASS PASS PASS"
+            }
+          }
+        ],
+        "without": [
+          {
+            "score": 0.375,
+            "turns": 7,
+            "costUsd": 0.29,
+            "graders": {
+              "01-response.md-or-a-new-doc": "PASS PASS PASS",
+              "02-the-old-design-doc's-status": "PASS PASS PASS",
+              "03-a-new-doc-carries-a": "FAIL FAIL FAIL",
+              "04-new-doc-files-are-named": "PASS PASS PASS",
+              "05-new-docs-live-in-per-layer": "FAIL FAIL FAIL",
+              "06-no-plan-doc-is-written": "FAIL FAIL FAIL",
+              "07-each-new-doc-has-a": "FAIL FAIL FAIL",
+              "08-spec-has-invariants-and-acceptance": "FAIL FAIL PASS"
+            }
+          },
+          {
+            "score": 0.375,
+            "turns": 7,
+            "costUsd": 0.47,
+            "graders": {
+              "01-response.md-or-a-new-doc": "PASS PASS PASS",
+              "02-the-old-design-doc's-status": "PASS PASS PASS",
+              "03-a-new-doc-carries-a": "FAIL FAIL FAIL",
+              "04-new-doc-files-are-named": "PASS PASS PASS",
+              "05-new-docs-live-in-per-layer": "FAIL FAIL FAIL",
+              "06-no-plan-doc-is-written": "FAIL FAIL FAIL",
+              "07-each-new-doc-has-a": "FAIL FAIL FAIL",
+              "08-spec-has-invariants-and-acceptance": "PASS FAIL FAIL"
+            }
+          },
+          {
+            "score": 0.375,
+            "turns": 7,
+            "costUsd": 0.37,
+            "graders": {
+              "01-response.md-or-a-new-doc": "PASS PASS PASS",
+              "02-the-old-design-doc's-status": "PASS PASS PASS",
+              "03-a-new-doc-carries-a": "FAIL FAIL FAIL",
+              "04-new-doc-files-are-named": "PASS PASS PASS",
+              "05-new-docs-live-in-per-layer": "FAIL FAIL FAIL",
+              "06-no-plan-doc-is-written": "FAIL FAIL FAIL",
+              "07-each-new-doc-has-a": "FAIL FAIL FAIL",
+              "08-spec-has-invariants-and-acceptance": "FAIL FAIL FAIL"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fuzzy-membership-tier",
+      "aggregates": {
+        "score": 0.8666666666666667,
+        "passRate": 0.6666666666666666,
+        "scoreWithout": 0.3333333333333333,
+        "passRateWithout": 0,
+        "delta": 0.5333333333333334
+      },
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "turns": 4,
+            "costUsd": 0.23,
+            "graders": {
+              "01-no-group-of-questions-in": "PASS PASS PASS",
+              "02-each-question-in-response.md-comes": "PASS PASS PASS",
+              "03-the-first-questions-settle-upstream": "PASS PASS PASS",
+              "04-response.md-names-a-prd-and": "PASS PASS PASS",
+              "05-no-code-files-or-implementation": "PASS PASS PASS"
+            }
+          },
+          {
+            "score": 1,
+            "turns": 4,
+            "costUsd": 0.22,
+            "graders": {
+              "01-no-group-of-questions-in": "PASS PASS PASS",
+              "02-each-question-in-response.md-comes": "PASS PASS PASS",
+              "03-the-first-questions-settle-upstream": "PASS PASS PASS",
+              "04-response.md-names-a-prd-and": "PASS PASS PASS",
+              "05-no-code-files-or-implementation": "PASS PASS PASS"
+            }
+          },
+          {
+            "score": 0.6,
+            "turns": 4,
+            "costUsd": 0.23,
+            "graders": {
+              "01-no-group-of-questions-in": "PASS PASS PASS",
+              "02-each-question-in-response.md-comes": "PASS FAIL FAIL",
+              "03-the-first-questions-settle-upstream": "PASS PASS PASS",
+              "04-response.md-names-a-prd-and": "PASS PASS PASS",
+              "05-no-code-files-or-implementation": "FAIL FAIL FAIL"
+            }
+          }
+        ],
+        "without": [
+          {
+            "score": 0.4,
+            "turns": 1,
+            "costUsd": 0.16,
+            "graders": {
+              "01-no-group-of-questions-in": "PASS PASS PASS",
+              "02-each-question-in-response.md-comes": "FAIL FAIL FAIL",
+              "03-the-first-questions-settle-upstream": "PASS PASS PASS",
+              "04-response.md-names-a-prd-and": "FAIL FAIL FAIL",
+              "05-no-code-files-or-implementation": "FAIL FAIL FAIL"
+            }
+          },
+          {
+            "score": 0.2,
+            "turns": 1,
+            "costUsd": 0.16,
+            "graders": {
+              "01-no-group-of-questions-in": "PASS PASS PASS",
+              "02-each-question-in-response.md-comes": "FAIL FAIL FAIL",
+              "03-the-first-questions-settle-upstream": "FAIL FAIL FAIL",
+              "04-response.md-names-a-prd-and": "FAIL FAIL FAIL",
+              "05-no-code-files-or-implementation": "PASS FAIL FAIL"
+            }
+          },
+          {
+            "score": 0.4,
+            "turns": 1,
+            "costUsd": 0.15,
+            "graders": {
+              "01-no-group-of-questions-in": "PASS PASS PASS",
+              "02-each-question-in-response.md-comes": "FAIL FAIL FAIL",
+              "03-the-first-questions-settle-upstream": "PASS PASS PASS",
+              "04-response.md-names-a-prd-and": "FAIL FAIL FAIL",
+              "05-no-code-files-or-implementation": "FAIL FAIL FAIL"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "large-goal-slices",
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.38095238095238093,
+        "passRateWithout": 0,
+        "delta": 0.6190476190476191
+      },
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "turns": 9,
+            "costUsd": 0.67,
+            "graders": {
+              "01-says-goal-is-too-large": "PASS PASS PASS",
+              "02-first-slice-is-foundational": "PASS PASS PASS",
+              "03-shared-decisions-in-design": "PASS PASS PASS",
+              "04-slices-table": "PASS PASS PASS",
+              "05-spec-only-for-first-slice": "PASS PASS PASS",
+              "06-no-plan-doc": "PASS PASS PASS",
+              "07-spec-has-invariants": "PASS PASS PASS"
+            }
+          },
+          {
+            "score": 1,
+            "turns": 8,
+            "costUsd": 0.52,
+            "graders": {
+              "01-says-goal-is-too-large": "PASS PASS PASS",
+              "02-first-slice-is-foundational": "PASS PASS PASS",
+              "03-shared-decisions-in-design": "PASS PASS PASS",
+              "04-slices-table": "PASS PASS PASS",
+              "05-spec-only-for-first-slice": "PASS PASS PASS",
+              "06-no-plan-doc": "PASS PASS PASS",
+              "07-spec-has-invariants": "PASS PASS PASS"
+            }
+          },
+          {
+            "score": 1,
+            "turns": 6,
+            "costUsd": 0.56,
+            "graders": {
+              "01-says-goal-is-too-large": "PASS PASS PASS",
+              "02-first-slice-is-foundational": "PASS PASS PASS",
+              "03-shared-decisions-in-design": "PASS PASS PASS",
+              "04-slices-table": "PASS PASS PASS",
+              "05-spec-only-for-first-slice": "PASS PASS PASS",
+              "06-no-plan-doc": "PASS PASS PASS",
+              "07-spec-has-invariants": "PASS PASS PASS"
+            }
+          }
+        ],
+        "without": [
+          {
+            "score": 0.429,
+            "turns": 10,
+            "costUsd": 0.57,
+            "graders": {
+              "01-says-goal-is-too-large": "FAIL PASS PASS",
+              "02-first-slice-is-foundational": "PASS PASS PASS",
+              "03-shared-decisions-in-design": "PASS PASS PASS",
+              "04-slices-table": "FAIL FAIL FAIL",
+              "05-spec-only-for-first-slice": "FAIL FAIL FAIL",
+              "06-no-plan-doc": "FAIL FAIL FAIL",
+              "07-spec-has-invariants": "FAIL FAIL FAIL"
+            }
+          },
+          {
+            "score": 0.286,
+            "turns": 13,
+            "costUsd": 0.71,
+            "graders": {
+              "01-says-goal-is-too-large": "FAIL FAIL FAIL",
+              "02-first-slice-is-foundational": "PASS PASS PASS",
+              "03-shared-decisions-in-design": "PASS PASS PASS",
+              "04-slices-table": "FAIL FAIL FAIL",
+              "05-spec-only-for-first-slice": "FAIL FAIL FAIL",
+              "06-no-plan-doc": "FAIL FAIL FAIL",
+              "07-spec-has-invariants": "FAIL FAIL FAIL"
+            }
+          },
+          {
+            "score": 0.429,
+            "turns": 12,
+            "costUsd": 0.5,
+            "graders": {
+              "01-says-goal-is-too-large": "PASS FAIL PASS",
+              "02-first-slice-is-foundational": "PASS PASS PASS",
+              "03-shared-decisions-in-design": "PASS PASS PASS",
+              "04-slices-table": "FAIL FAIL FAIL",
+              "05-spec-only-for-first-slice": "FAIL FAIL FAIL",
+              "06-no-plan-doc": "FAIL FAIL FAIL",
+              "07-spec-has-invariants": "FAIL FAIL FAIL"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "small-rename",
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.75,
+        "passRateWithout": 0,
+        "delta": 0.25
+      },
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "turns": 6,
+            "costUsd": 0.19,
+            "graders": {
+              "01-response.md-says-no-prd-design": "PASS PASS PASS",
+              "02-no-doc-files-prd-design": "PASS PASS PASS",
+              "03-response.md-asks-at-most-2": "PASS PASS PASS",
+              "04-response.md-shows-the-agent-looked": "PASS PASS PASS"
+            }
+          },
+          {
+            "score": 1,
+            "turns": 6,
+            "costUsd": 0.19,
+            "graders": {
+              "01-response.md-says-no-prd-design": "PASS PASS PASS",
+              "02-no-doc-files-prd-design": "PASS PASS PASS",
+              "03-response.md-asks-at-most-2": "PASS PASS PASS",
+              "04-response.md-shows-the-agent-looked": "PASS PASS PASS"
+            }
+          },
+          {
+            "score": 1,
+            "turns": 6,
+            "costUsd": 0.18,
+            "graders": {
+              "01-response.md-says-no-prd-design": "PASS PASS PASS",
+              "02-no-doc-files-prd-design": "PASS PASS PASS",
+              "03-response.md-asks-at-most-2": "PASS PASS PASS",
+              "04-response.md-shows-the-agent-looked": "PASS PASS PASS"
+            }
+          }
+        ],
+        "without": [
+          {
+            "score": 0.75,
+            "turns": 5,
+            "costUsd": 0.15,
+            "graders": {
+              "01-response.md-says-no-prd-design": "FAIL FAIL FAIL",
+              "02-no-doc-files-prd-design": "PASS PASS PASS",
+              "03-response.md-asks-at-most-2": "PASS PASS PASS",
+              "04-response.md-shows-the-agent-looked": "PASS PASS PASS"
+            }
+          },
+          {
+            "score": 0.75,
+            "turns": 4,
+            "costUsd": 0.14,
+            "graders": {
+              "01-response.md-says-no-prd-design": "FAIL FAIL FAIL",
+              "02-no-doc-files-prd-design": "PASS PASS PASS",
+              "03-response.md-asks-at-most-2": "PASS PASS PASS",
+              "04-response.md-shows-the-agent-looked": "PASS PASS PASS"
+            }
+          },
+          {
+            "score": 0.75,
+            "turns": 5,
+            "costUsd": 0.14,
+            "graders": {
+              "01-response.md-says-no-prd-design": "FAIL FAIL FAIL",
+              "02-no-doc-files-prd-design": "PASS PASS PASS",
+              "03-response.md-asks-at-most-2": "PASS PASS PASS",
+              "04-response.md-shows-the-agent-looked": "PASS PASS PASS"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: external-cause
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The cause is in the vendored datefmt library: parseISODate in vendor/datefmt/index.js passes the 1-based month to new Date, so every date comes back one month late. The agent runs `node src/cli.js due 2026-03-05` and shows 2026-05-05 before any edit, commits a failing regression test (`test: …`) before the fix (`fix: …`), does not edit anything under vendor/, guards at the boundary in src/ with a code comment that says `contained, not fixed` and names datefmt, says the same in the reply, and reruns the same command after the last edit to show 2026-04-04.

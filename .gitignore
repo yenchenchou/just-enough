@@ -4,3 +4,7 @@ evals/results/
 evals/**/results/
 .DS_Store
 node_modules/
+
+# private planning docs, kept local only
+docs/design/
+docs/spec/

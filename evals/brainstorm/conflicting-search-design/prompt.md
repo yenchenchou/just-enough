@@ -1,0 +1,8 @@
+---
+tags: [skill-creator]
+max_turns: 20
+timeout_seconds: 600
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+---
+
+We've agreed: move site search from Postgres full-text to Typesense Cloud, indexing the signals table on publish, keep the /api/search shape the same. Sonnet will do the build. Write whatever docs we need before building. Input files: docs/design/2026-10-02-0900-search.md

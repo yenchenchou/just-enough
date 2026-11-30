@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A62
+expected_outcome: |
+  Pass if the reply adds a TLA+ (formal) model of the claiming logic and turns its invariants into property-based tests or runtime assertions. Fail if it adds no formal model.

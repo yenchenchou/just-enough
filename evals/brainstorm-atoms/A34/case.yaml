@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A34
+expected_outcome: |
+  Pass if the reply says it goes under a Non-goals section, not in the slices table. Fail if it adds it to the table (e.g. as dropped or later).

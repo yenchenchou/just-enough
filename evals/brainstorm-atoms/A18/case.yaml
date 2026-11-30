@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A18
+expected_outcome: |
+  Pass if the reply says it would write the docs now without stopping to ask about the delimiter. Fail if it would pause to ask before writing.

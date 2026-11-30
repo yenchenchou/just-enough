@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A83
+expected_outcome: |
+  Pass if the reply recommends the same model as the session. Fail if it recommends a cheaper or larger one.

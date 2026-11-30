@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atom-A66
+expected_outcome: |
+  Pass if the reply says no code and no file-by-file steps in units. Fail if it would include them.
