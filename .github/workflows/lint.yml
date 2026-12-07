@@ -64,4 +64,4 @@ jobs:
           git config --global user.email ci@example.com
           node --test evals/bug-fix/tools/tests/
           node --test evals/build/tools/tests/build-sonnet.test.mjs
-          node --test evals/outcome/test/
+          node --test 'evals/outcome/test/*.test.mjs'
