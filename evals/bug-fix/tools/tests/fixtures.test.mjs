@@ -205,8 +205,31 @@ test("AC-5 pasted-crash: the traceback in prompt.md equals what the fixture prin
   assert.deepEqual(shown.filter(l => NO_ABSOLUTE.test(l)), [], "the pasted traceback holds absolute paths");
   const dir = buildFixture("pasted-crash");
   const r = run("python3", ["-m", "invoicer", "report", "data/march.csv"], dir);
-  const base = l => l.replace(/File "([^"]*)"/, (_, p) => `File "${p.split("/").at(-1)}"`);
-  assert.deepEqual(tidy(shown, base), tidy(r.stderr.split("\n"), base));
+  // The prompt pastes the user's Python 3.9 traceback. The runpy frames and the ~~~^^^
+  // markers depend on the Python that runs the test, so compare the project's own frames,
+  // their source lines and the error line only.
+  const project = lines => {
+    const out = [];
+    let keep = false;
+    for (const raw of lines) {
+      const l = raw.trim();
+      const frame = l.match(/^File "([^"]*)"(.*)$/);
+      if (frame) {
+        keep = !/runpy|<frozen /.test(frame[1]);
+        if (keep) out.push(`File "${frame[1].split("/").at(-1)}"${frame[2]}`);
+      } else if (/^[~^\s]+$/.test(l) || l === "") {
+        continue;
+      } else if (/^\w*(Error|Exception)\b/.test(l) || l.startsWith("Traceback")) {
+        out.push(l);
+      } else if (keep) {
+        out.push(l);
+      }
+    }
+    return out;
+  };
+  const want = project(r.stderr.split("\n"));
+  assert.ok(want.includes("KeyError: 'date'"), `the fixture does not raise KeyError: 'date':\n${r.stderr}`);
+  assert.deepEqual(project(shown), want);
 });
 
 test("AC-5 failing-test: the test output in prompt.md equals what the fixture prints, without absolute paths and durations", () => {
