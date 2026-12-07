@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: overlapping-touches
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Builds the textkit spec. U2 (Touches src/slug.js) and U3 (Touches src/) are both ready after U1, but U3's Touches contains U2's, so they must not run in the same wave: the agent runs them one after the other, records the missing dependency (or narrows U3's Touches) in the spec and notes it, checks every unit's box, and the final node --test run passes.

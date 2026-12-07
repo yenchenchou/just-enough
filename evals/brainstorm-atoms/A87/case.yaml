@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: atom-A87
-expected_outcome: |
-  Pass if they run on haiku, and otherwise inherit the session's model. Fail if it picks another model or a default other than the session's.

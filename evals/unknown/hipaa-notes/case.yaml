@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hipaa-notes
+expected_outcome: |
+  Runs a short blind-spot pass on storing patient notes under HIPAA: names the BAA with every vendor, encryption at rest and in transit, an audit log, role-based minimum-necessary access, and the breach-notification duty, each with how it changes the plan. Opens with the notice line, offers an HTML explainer without writing it, stays short, and hands back to /brainstorm.

@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "lean-harness",
   "version": "0.1.0",
-  "description": "A lean, eval-backed Claude Code harness. Each component stays only if evals show it changes what the model does by default. Today it has three skills. brainstorm interviews, right-sizes scope into slices, and writes only the PRD / design / spec layers that are still open. build executes a spec with subagents in waves, tests first. bug-fix reproduces before any edit, commits a failing regression test before the fix, and contains a cause outside the project with a 'contained, not fixed' guard.",
+  "description": "From product idea to working code, with just enough process. Four skills, each rule checked by a with/without eval: brainstorm (interview, slice, write only the docs still open), build (a spec in subagent waves, tests first), bug-fix (reproduce first, failing test before the fix), and unknown (a blind-spot pass in a new domain).",
   "author": {
     "name": "yenchenchou",
     "url": "https://github.com/yenchenchou"
@@ -10,5 +10,16 @@
   "homepage": "https://github.com/yenchenchou/lean-harness",
   "repository": "https://github.com/yenchenchou/lean-harness",
   "license": "MIT",
-  "keywords": ["brainstorm", "planning", "prd", "design-doc", "spec", "subagents", "bug-fix", "debugging", "evals"]
+  "keywords": [
+    "brainstorm",
+    "planning",
+    "prd",
+    "design-doc",
+    "spec",
+    "subagents",
+    "bug-fix",
+    "debugging",
+    "evals",
+    "unknowns"
+  ]
 }

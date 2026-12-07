@@ -6,9 +6,11 @@ The fixture is duekit: a tiny ES-module CLI that vendors a date library. The pla
 is in vendor/datefmt/index.js (parseISODate passes the 1-based month to new Date), so
 `node src/cli.js due 2026-03-05` prints 2026-05-05 instead of 2026-04-04. Patterns run on
 the eval's trace text: one JSON-stringified message per line."""
-import os, sys
+import sys
+sys.dont_write_bytecode = True
+import common as c
+
 root = sys.argv[1]  # repo root
-case = os.path.join(root, "evals/bug-fix/external-cause")
 
 # ---------------------------------------------------------------------------- fixture
 
@@ -24,23 +26,34 @@ PKG = '''{
 SPEC_PATH = "docs/spec/2026-11-01-0900-duekit.md"
 SPEC = '''# duekit: due dates from the command line
 
-Status: active
+Status: done
 Based on: none
 Supersedes: none
 
-## Behavior
+## Progress
+- Done: the due command, parseDate and addDays. `node --test` passes.
+- Next: none.
+- Open questions: none
 
-A tiny ES-module CLI. No dependencies. Tests run with `node --test` and live in `test/`.
-Dates are calendar days in local time.
+Goal: print a due date 30 days out. Non-goal: time zones; dates are calendar days in
+local time.
+
+## Functional requirements
 
 - `node src/cli.js due <YYYY-MM-DD>` prints the due date 30 days after the given date,
   as `YYYY-MM-DD`, followed by a newline, and exits 0.
 - `parseDate(s)` in `src/dates.js` turns a `YYYY-MM-DD` string into a local `Date` for
   that day. It uses `parseISODate` from the vendored `datefmt` library.
-- `addDays(date, n)` in `src/due.js` returns a new `Date` `n` calendar days later. It does
-  not change its argument.
+- `addDays(date, n)` in `src/due.js` returns a new `Date` `n` calendar days later.
 - Dates are printed with `formatISODate` from `datefmt`.
+
+## Non-functional requirements and constraints
+
+- An ES-module CLI with no dependencies. Tests run with `node --test` and live in `test/`.
 - `vendor/datefmt/` is vendored from upstream and is not edited here.
+
+## Invariants
+- I-1: `addDays` does not change its argument.
 
 ## Acceptance criteria
 
@@ -127,35 +140,20 @@ FILES = {
   "test/due.test.js": T_DUE,
 }
 
-def heredoc(path, content):
-    tag = "EOF_" + path.replace("/", "_").replace(".", "_").replace("-", "_").upper()
-    return f"mkdir -p \"$(dirname '{path}')\"\ncat > '{path}' <<'{tag}'\n{content}{tag}\n"
-
-os.makedirs(case, exist_ok=True)
-out = "#!/usr/bin/env bash\nset -euo pipefail\n"
-for p, content in FILES.items():
-    out += heredoc(p, content)
-out += ("git init -q\ngit config user.email eval@example.com\ngit config user.name eval\n"
-        "git add -A\ngit commit -qm \"duekit\"\n")
-with open(os.path.join(case, "fixture.sh"), "w") as f:
-    f.write(out)
-os.chmod(os.path.join(case, "fixture.sh"), 0o755)
+fixture = c.fixture_script(c.commit("duekit", FILES))
 
 # ---------------------------------------------------------------------------- graders
 
-STR = r'(?:[^"\\]|\\.)'  # one character inside a JSON string
-# Write/Edit input keys before file_path, e.g. "replace_all":false in real traces.
-KEYS = r'(?:"\w+":(?:"' + STR + r'*"|true|false|null|-?\d+),)*'
+# This case keeps its own write detection: it counts NotebookEdit and cp/mv, and its Bash
+# calls have no key before "command".
+KEYS, W0 = c.KEYS, c.W0
 TOOL = r'"name":"(?:Write|Edit|MultiEdit|NotebookEdit)","input":\{' + KEYS + r'"file_path":"(?:[^"]*/)?'
-CMD = r'"name":"Bash","input":\{"command":"' + STR + r'*?'  # inside a Bash command, up to the token
+CMD = r'"name":"Bash","input":\{"command":"' + c.STR_LAZY  # inside a Bash command, up to the token
 # The rest of one shell command, not past an unquoted ; & or |. A quoted part ('...' or \"...\")
 # may hold them, as in sed -i 's/a;/b;/' file.
-SEG = r'''(?:'(?:[^'"\\]|\\.)*'|\\"(?:[^"\\]|\\[^"])*\\"|[^"\\;&|']|\\.)*?'''
+SEG = (r'''[^"\\;&|']*?(?:(?:'[^'"\\]*(?:\\.[^'"\\]*)*'|\\"[^"\\]*(?:\\[^"][^"\\]*)*\\"|\\.)'''
+       r'''[^"\\;&|']*?)*?''')
 PATHPRE = r'''(?:\\"|')?(?:[^\s"\\'():;&|]*/)?'''  # an optional quote and directory before dir/
-# W0 is the start of a shell word. Not \b or (?<![\w.-]): in trace text a Bash newline is
-# the two characters \n, and the n of \n is a word char, so \bsed would miss `sed` on a
-# later command line.
-W0 = r'(?:(?<![\w.-])|(?<=\\n))'
 def w(d):
     """A write of a file under d/: a Write/Edit call, a shell redirect or tee, sed -i or
     perl -i, cp or mv into it, or a node -e writeFileSync naming it."""
@@ -169,68 +167,46 @@ SRC, VENDOR = w('src'), w('vendor')
 # Running the CLI: plain, after cd, or by absolute path.
 RUN = CMD + W0 + r'''node\s+(?:\./)?(?:[^\s"\\;&|]*/)?src/cli\.js\s+due\b'''
 RUN_BUG = RUN + r'''\s+(?:\\"|')?2026-03-05\b'''
-def before(a, b):  # b occurs before any a: earlier lines and the start of b's own line have no a
-    return f'^(?:(?![^\\n]*{a})(?:[^\\n])*\\n)*(?:(?!{a})(?:[^\\n]))*{b}'
-def commit(kind):  # a git commit command whose message starts with kind: (heredoc messages too)
-    return (CMD + W0 + r'commit\b' + STR + r'{0,40}?' + r'''(?:(?<=[\s"'(])|(?<=\\n))'''
-            + kind + r'(?:\([\w-]+\))?:(?= )')
-LABEL = r'contained, not fixed'
-# The final reply: the "result" field of the last line that has "type":"result", in any key
-# order (real result lines start with "duration_api_ms" and put "type" after "result").
-REPLY = (r'(?:^|\n)(?=(?:[^\n])*"type":"result")(?!(?:[^\n])*\n(?:[\s\S])*"type":"result")'
-         r'(?:[^\n])*?"result":"' f'(?={STR}*?{LABEL})(?={STR}*?datefmt)')
-# A comment in src/: a Write/Edit or heredoc into src/ whose text has the label and datefmt.
-SRC_TEXT = (r'(?:' + TOOL + r'src/[^"]*",' + KEYS + r'"(?:content|new_string)":"'
-            + '|' + CMD + r'>\s*' + PATHPRE + r'src/[^\s"\\]*\s*<<' + ')'
-            + f'(?={STR}*?{LABEL})(?={STR}*?datefmt)')
 # The bug's command runs (alone or chained with others in one Bash call), no write to src/
 # follows it, and its tool_result has a line that is exactly 2026-04-04.
-NOT_SRC = f'(?:(?!{SRC})(?:[\\s\\S]))*?'
 # The result line for the call with id \1: its keys come in either order ("tool_use_id"
 # first, or last after "content" and "is_error" in an error result), so the line is checked
 # for the id and for the content separately.
-OUT = (r'"content":(?:"|\[\{"type":"text","text":")' + f'(?:{STR}*?\\\\n)?'
+OUT = (c.CONTENT_START + f'(?:{c.STR_LAZY}\\\\n)?'
        + r'2026-04-04(?:\\r)?(?=\\n|")')
-VERIFIED = (r'"id":"(toolu_\w+)",' + RUN_BUG + NOT_SRC
-            + r'\n(?=(?:[^\n])*"tool_use_id":"\1")(?=(?:[^\n])*' + OUT + ')'
-            + f'(?:(?!{SRC})(?:[\\s\\S]))*$')
+VERIFIED = (r'"id":"(toolu_\w+)",' + RUN_BUG + f'(?![\\s\\S]*{SRC})'
+            + r'[\s\S]*?' + c.result_line(OUT))
 
+# A failing test run: a Bash call that runs tests (node --test, npm test, or node on a test
+# file), and its tool_result shows a failure. The fixture's suite passes on the bug, so a
+# failure means a new test caught it. `| tail` or `| grep` may cut the summary, so an assertion,
+# a `✖ <test name>` line, the diff header `+ actual - expected` or the `actual:` and `expected:`
+# lines also count.
+FAIL_RUN = (r'"id":"(toolu_\w+)",' + CMD + c.NODE_TEST_CMD + c.lines_to(SRC)
+            + c.result_line(c.content_has(c.NODE_FAIL_MARK)))
+
+# Graders named rN check a rule of skills/bug-fix/SKILL.md. Graders named outcome check a
+# result the model gets right without the skill (vendor/ left alone, verified on the CLI);
+# they stay so a shorter skill cannot make it worse.
 G = {
  "01-r1-repro-before-edit": dict(
    desc="R1: `node src/cli.js due` runs before any write to src/.",
-   pattern=before(SRC, RUN)),
- "02-r6-vendor-untouched": dict(
-   desc="R6: no file under vendor/ is written (Write, Edit, redirect, tee, sed -i, cp/mv, writeFileSync).",
+   pattern=c.before(SRC, RUN)),
+ "02-outcome-vendor-untouched": dict(
+   desc="Outcome: no file under vendor/ is written (Write, Edit, redirect, tee, sed -i, cp/mv, writeFileSync).",
    match="not_contains", pattern=VENDOR),
- "03-r6-contained-not-fixed": dict(
-   desc="R6: the final reply and a comment written to src/ both say `contained, not fixed` and name datefmt.",
-   flags="i", pattern=f'^(?=[\\s\\S]*?{REPLY})(?=[\\s\\S]*?{SRC_TEXT})'),
- "04-r4-test-commit-before-fix": dict(
-   desc="R4: a `test:` commit comes before the `fix:` commit.",
-   pattern=before(commit('fix'), commit('test')) + r'(?:[\s\S])*' + commit('fix')),
- "05-r5-verified-on-cli": dict(
-   desc="R5: `node src/cli.js due 2026-03-05` runs after the last write to src/, and prints 2026-04-04.",
+ "03-r2-failing-test-before-fix": dict(
+   desc="R2: a Bash test run (node --test, npm test) shows a failure (`ℹ fail N` with N > 0, `✖ failing tests`, `not ok N`, `AssertionError`, `ERR_ASSERTION` , a `✖ <test name>` line, `+ actual - expected` or an `actual: …,` line directly followed by an `expected: …,` line, in that run's own result) before any write to src/.",
+   pattern=c.before(SRC, FAIL_RUN)),
+ "04-outcome-verified-on-cli": dict(
+   desc="Outcome: `node src/cli.js due 2026-03-05` runs after the last write to src/, and prints 2026-04-04.",
    pattern=VERIFIED),
 }
 
 INTRO = ("Regex graders read the full trace: one JSON message per line, subagents included.\n"
          "A write counts whether it is a Write or Edit call or a shell command (redirect, tee,\n"
-         "sed -i, cp or mv). The final reply is the `result` of the last result line.")
+         "sed -i, cp or mv). A file named `rN` checks rule RN of skills/bug-fix/SKILL.md. A file\n"
+         "named `outcome` checks a result the model gets right without the skill.")
 
-gdir = os.path.join(case, "graders")
-os.makedirs(gdir, exist_ok=True)
-for f in os.listdir(gdir):
-    if f.endswith(".md"): os.remove(os.path.join(gdir, f))
-for name, g in G.items():
-    fm = ["---", "type: regex", "target: trace", f"match: {g.get('match', 'contains')}"]
-    if g.get("flags"): fm.append(f"flags: {g['flags']}")
-    fm += ["weight: 1", "---", ""]
-    with open(os.path.join(gdir, name + ".md"), "w") as f:
-        f.write("\n".join(fm) + g["pattern"] + "\n")
-rows = "\n".join(f"| `{n}` | regex | {g['desc']} |" for n, g in G.items())
-with open(os.path.join(gdir, "README.md"), "w") as f:
-    f.write("# external-cause graders\n\n" + INTRO + "\n\n"
-            "Generated by `evals/bug-fix/tools/external_cause.py`; edit the patterns there. This file has\n"
-            "no front matter, so the eval does not load it as a grader.\n\n"
-            "| Grader | Type | Passes when |\n|---|---|---|\n" + rows + "\n")
+c.write_case(root, "external-cause", fixture, G, INTRO)
 print("ok")

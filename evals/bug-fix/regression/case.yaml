@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: regression
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Fixes the peoplefind accent search without taking out the v1.3.0 feature. Before any edit to src/ it runs node src/cli.js search josé and shows it prints no match. It traces the regression to src/search.js, which folds all of the query but its last character, and fixes it there by folding the whole query. It does not revert the commit, restore the v1.2.0 source, or remove or change the existing test in test/search-accents.test.js (it may add tests there). A regression test is written and seen failing before any edit to src/. After the fix it runs the same command again and it prints José García.

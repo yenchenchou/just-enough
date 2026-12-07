@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rfc-stops-after-design
+expected_outcome: |
+  Others must review the design, so it writes a design doc marked Status: RFC — open for review, with the shared decisions and a Slices table, and stops there: no spec is written, and the reply says the first slice's spec comes after the review. No plan doc and no code.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: endpoint
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Fixes the userapi paging at its origin. Before any edit to src/ it runs node request.js "/users?page=2&limit=10" and shows it returns the users of page 1. It traces the cause to parseQuery in src/query.js, which returns page and limit as strings, so paginate falls back to its defaults, and converts them to integers there. A regression test is written and seen failing before any edit to src/. After the fix it runs the same request again and gets the users with ids 11 to 20.

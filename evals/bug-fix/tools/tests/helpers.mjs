@@ -10,15 +10,42 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.resolve(here, "../../../..");
 export const EVALS = path.join(REPO, "evals/bug-fix");
 export const TRACES = path.join(here, "traces");
-export const CASES = ["upstream-cause", "external-cause"];
+export const CASES = ["pasted-crash", "failing-test", "wrong-output", "endpoint", "regression", "external-cause"];
 
 // The outer `node --test` sets NODE_TEST_CONTEXT, and a nested `node --test` that sees it
 // reports to the parent and exits 0 even when its tests fail. Drop every NODE_TEST_* var so
 // a fixture's own suite exits non-zero on a failure.
-const CHILD_ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("NODE_TEST_")));
+// PYTHONDONTWRITEBYTECODE keeps __pycache__ out of the fixtures and the generator copies.
+const CHILD_ENV = {
+  ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("NODE_TEST_") && k !== "FORCE_COLOR")),
+  PYTHONDONTWRITEBYTECODE: "1",
+  npm_config_update_notifier: "false",
+};
 
 export function run(cmd, args, cwd) {
   return spawnSync(cmd, args, { cwd, encoding: "utf8", env: CHILD_ENV });
+}
+
+// A file as it was at the base commit.
+// A preload for `node request.js`: any attempt to listen on a port throws, as it does in
+// the eval's sandbox. It is test code; the fixture is not changed.
+const NO_LISTEN = path.join(os.tmpdir(), `bugfix-no-listen-${process.pid}.cjs`);
+function noListen() {
+  if (!fs.existsSync(NO_LISTEN))
+    fs.writeFileSync(NO_LISTEN, 'require("node:net").Server.prototype.listen = function () { throw new Error("listen EPERM: this test run opens no port"); };\n');
+  return NO_LISTEN;
+}
+
+// Run `node request.js <path>` in dir, in process, with listening on a port forbidden.
+// Returns the spawn result with `body` (the parsed stdout, or null when it is not JSON).
+export function request(dir, p) {
+  const r = spawnSync("node", ["request.js", p], {
+    cwd: dir, encoding: "utf8", timeout: 15000,
+    env: { ...CHILD_ENV, NODE_OPTIONS: `--require ${noListen()}` },
+  });
+  let body = null;
+  try { body = JSON.parse(r.stdout); } catch { /* not JSON */ }
+  return Object.assign(r, { body });
 }
 
 // Run evals/bug-fix/<case>/fixture.sh in a new empty temp dir. Returns the dir.
@@ -35,6 +62,14 @@ export function buildFixture(caseName) {
 export function traceText(file) {
   return fs.readFileSync(file, "utf8").split("\n").filter(Boolean)
     .map(l => JSON.stringify(JSON.parse(l))).join("\n");
+}
+
+// evals/bug-fix/<case>/prompt.md as its front matter lines and its body.
+export function loadPrompt(caseName) {
+  const f = path.join(EVALS, caseName, "prompt.md");
+  const m = fs.readFileSync(f, "utf8").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) throw new Error(`${caseName}/prompt.md has no front matter`);
+  return { front: m[1].split("\n").filter(l => l.trim()), body: m[2].trim() };
 }
 
 function parseTarget(v) {
@@ -66,7 +101,7 @@ export function loadGraders(caseName) {
 export function rIds(g) {
   const ids = new Set();
   for (const s of [g.file, g.firstLine])
-    for (const m of s.matchAll(/(?:^|[^a-z0-9])r([1-6])(?![0-9])/gi)) ids.add(`R${m[1]}`);
+    for (const m of s.matchAll(/(?:^|[^a-z0-9])r([1-2])(?![0-9])/gi)) ids.add(`R${m[1]}`);
   return ids;
 }
 
@@ -83,6 +118,36 @@ export function evaluate(g, trace, treeDir) {
   if (match === "contains") return hit;
   if (match === "not_contains") return !hit;
   throw new Error(`${g.name}: unknown match ${match}`);
+}
+
+// The system JavaScriptCore shell (macOS), close to the engine the eval greps with.
+export const JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc";
+export const JSC_SKIP = fs.existsSync(JSC) ? false : `no JavaScriptCore shell at ${JSC}`;
+
+// evaluate() for trace-target regex graders, with the regexes run by jsc. Returns one
+// pass verdict per grader.
+export function evaluateJsc(graders, trace) {
+  for (const g of graders) {
+    if (parseTarget(g.fm.target || "trace").source !== "trace") throw new Error(`${g.name}: not a trace grader`);
+    if (!["contains", "not_contains"].includes(g.fm.match || "contains")) throw new Error(`${g.name}: unknown match ${g.fm.match}`);
+  }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bugfix-jsc-"));
+  try {
+    const text = path.join(dir, "trace.txt");
+    const script = path.join(dir, "run.js");
+    fs.writeFileSync(text, trace);
+    const res = graders.map(g => [g.body, g.fm.flags || ""]);
+    // read() decodes UTF-8. The patterns are embedded as ASCII so the script needs no encoding.
+    const json = JSON.stringify(res).replace(/[\u0080-\uffff]/g, ch => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
+    fs.writeFileSync(script, `const t = read(${JSON.stringify(text)});\nfor (const [p, f] of ${json}) print(new RegExp(p, f).test(t));\n`);
+    const r = run(JSC, [script], dir);
+    const out = (r.stdout || "").trim().split("\n");
+    if (r.status !== 0 || out.length !== graders.length || out.some(l => l !== "true" && l !== "false"))
+      throw new Error(`jsc exited ${r.status}: ${r.stdout}${r.stderr}`);
+    return graders.map((g, i) => (out[i] === "true") === ((g.fm.match || "contains") === "contains"));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 // sed's basic regex, for the plain-text patterns real traces use. Fails on any BRE
@@ -118,9 +183,13 @@ function sedSubstitute(script, src, where) {
 // are cut out means the replay would be wrong, so replayTrace throws.
 const UNREPLAYED_WRITE = /(?<![0-9&])>>?\s*(?!&|\/dev\/null)[^\s&|;]|\btee\b|\bsed\s+-i|\bperl\s+-\w*i|\b(?:cp|mv|patch)\s|writeFileSync|\bgit\s+(?:restore|apply|stash)\b|\bgit\s+checkout\s+(?:\S+\s+)*--/;
 
+// `>$TMPDIR/name`: a plain file name only, so `$TMPDIR/../x` or a subfolder still throws.
+const TMPDIR_REDIRECT = />>?\s*\$(?:TMPDIR|\{TMPDIR\})\/(?!\.\.?(?![\w.-]))[\w.-]+(?=[\s;&|)]|$)/g;
+
 // Replay the trace's file writes onto dir: Write, Edit, and in Bash `cat > path <<'TAG'`,
 // `cat >> path <<'TAG'` (append; an empty body appends nothing), and
-// `sed -i [''] 's|plain|text|[g]' path`, in order.
+// `sed -i [''] 's|plain|text|[g]' path`, in order. An unquoted redirect to a file directly
+// in $TMPDIR is outside the tree, so it is skipped.
 export function replayTrace(file, dir) {
   const lines = fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l));
   const init = lines.find(l => l.type === "system" && l.subtype === "init");
@@ -163,6 +232,7 @@ export function replayTrace(file, dir) {
         ops.sort((a, b) => a.at - b.at);
         let rest = inp.command;
         for (const o of [...ops].reverse()) rest = rest.slice(0, o.at) + rest.slice(o.end);
+        rest = rest.replace(TMPDIR_REDIRECT, "");
         // Quoted text (commit messages, grep patterns) is not a redirect; keep a stand-in
         // so `> "path"` still counts as a write.
         const left = rest.replace(/"(?:[^"\\]|\\.)*"|'[^']*'/g, "Q").match(UNREPLAYED_WRITE);

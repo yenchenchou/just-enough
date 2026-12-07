@@ -1,6 +1,6 @@
 ---
 name: build
-description: Use when the user wants a spec built or a build continued — "build docs/spec/…", "implement this spec", "continue the build", or /build <spec path>. Coordinates subagents in waves from the spec's Units, writes tests first, gates every wave, triages failures, and keeps Progress in the spec so a new session can resume.
+description: Use when the user wants a spec built or a build continued — "build docs/spec/…", "implement this spec", "continue the build", or /build <spec path>. Derives Units from the spec, coordinates subagents in waves, writes tests first, gates every wave, triages failures, and keeps Progress in the spec so a new session can resume.
 ---
 
 # Build
@@ -13,16 +13,16 @@ write state back after every gate, pass or fail.
 ## 1. Start
 
 1. Read the spec once. Read it again only after a context reset. With no spec path,
-   use the newest spec in `docs/spec/` whose Status is `active` or `draft`, and say
+   use the newest spec in the project's spec folder (default `docs/spec/`) whose
+   Status is `active` or `draft`, and say
    which one. Find the test command (`package.json`, `Makefile`, `pyproject.toml`, or
    the spec) and run `git status`. If you are on the default branch, create
    `build/<spec-topic>` first.
-2. No `## Units`? Derive them in this shape, write them into the spec, note it in
-   Progress, and continue:
+2. If the spec has no `## Units`, derive them from it and write them into the spec in
+   this shape:
    `- [ ] U1 <name>. Touches: <paths>. Depends on: <ids or —>. Check: <AC/I ids or a command>.`
-3. **Resume.** A checked unit is done. Do not rebuild it. Run its check once. If it
-   fails, uncheck it and treat it as a code bug. The Progress `Units:` line tells you
-   which units are blocked and how many retries they have used.
+3. **Resume.** A checked unit is done: run its check once, do not rebuild it. The
+   Progress `Units:` line holds blocked units and retries used.
 4. Run the full suite once as the baseline. Report the tests that already failed. Do
    not fix them.
 5. A decision the spec leaves open, one a fresh agent would have to guess, goes under
@@ -50,9 +50,8 @@ write state back after every gate, pass or fail.
 
 - A unit is ready when every unit it depends on is checked. A condition that is not a
   unit, such as "the user's go", means you ask before starting it.
-- A wave is up to 4 ready units whose Touches do not overlap. Two paths overlap when
-  they are the same or one is inside the other (`src/` and `src/a.js`). Ready units that
-  overlap mean the spec is missing a dependency. Run them one after the other, add the
+- A wave is up to 4 ready units whose Touches do not overlap. Ready units that overlap
+  mean the spec is missing a dependency. Run them one after the other, add the
   dependency to the spec, and note it.
 - Spawn one **implementer** per unit, all in one message, so they run in parallel. Each
   brief has the spec path, the unit id, its Touches, its checks and its test files. It
@@ -83,14 +82,12 @@ A subagent's report is not evidence. You run the checks.
 | Code bug: the unit's check fails | The same implementer, continued with the exact failing output | At most 2 retries. Then mark the unit `blocked (2 retries): <reason>` on the Progress `Units:` line, build the units that do not depend on it, and report. |
 | The test contradicts the spec | A fresh test-writer, given the spec section and the test | The spec wins. The test-writer fixes the test in its own commit, `test: fix <id> to match spec §<section>`. An implementer never edits a test. Then run the gate again for that unit. |
 | The spec is wrong, ambiguous or contradicts itself | The user | Stop the units that depend on it. Write the question with a recommended answer under Open questions, and ask. |
-| Flaky or environment failure | You rerun | Rerun once. A second failure is real. Note it. |
-| Integration: unit checks pass, an older test fails | You find the cause, the implementer fixes it | Set each unit aside in turn with `git stash push -u -- <its Touches>` (`-u` includes new files), rerun, and restore it with `git stash pop`. Never discard work. The unit whose removal fixes the older test is a code bug. |
+| Integration: unit checks pass, an older test fails | You find the cause, the implementer fixes it | Find the unit whose removal fixes the older test, without discarding work. That unit has a code bug. |
 | An implementer went outside Touches | You revert those paths | If the change was needed, fix Touches in the spec and note it. |
+| A bug the tests miss: a real-surface check fails while the tests pass, the reviewer finds a bug, or an older test fails and the cause is not clear | You reproduce it, a test-writer writes the regression test, an implementer fixes it | Follow the `bug-fix` skill's rules with build's roles. You run the failing command on the real surface and write it and its output in Progress. A fresh test-writer writes a regression test; you run it and see it fail; commit it alone (`test: reproduce <bug>`). The implementer then fixes it, and the gate runs again. |
 
-Never: edit a test to make it pass, skip or delete a test, weaken an assertion, count an
-inconclusive check as a pass, or tick a unit whose check you did not run. A check is
-inconclusive when it did not run, ran against the wrong thing, or its output does not
-show pass or fail.
+An inconclusive check is a fail: it did not run, ran against the wrong thing, or its
+output does not show pass or fail. Tick a unit only after you ran its check.
 
 ## 6. Finish
 

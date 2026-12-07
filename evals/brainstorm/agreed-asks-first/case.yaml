@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: agreed-asks-first
+expected_outcome: |
+  The direction is agreed and the user asks for the spec, but real decisions are still open and the user is available. Asks every open decision up front, before writing: one numbered group of at most 5, most consequential first, each phrased as a recommended answer ending in "Keep?". Writes no docs and no code in this turn.

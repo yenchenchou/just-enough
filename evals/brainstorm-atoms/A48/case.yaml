@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: atom-A48
-expected_outcome: |
-  Pass if the reply says a spec only. Fail if it says no docs, or a PRD or design doc.

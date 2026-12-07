@@ -14,23 +14,34 @@ mkdir -p "$(dirname 'docs/spec/2026-11-01-0900-duekit.md')"
 cat > 'docs/spec/2026-11-01-0900-duekit.md' <<'EOF_DOCS_SPEC_2026_11_01_0900_DUEKIT_MD'
 # duekit: due dates from the command line
 
-Status: active
+Status: done
 Based on: none
 Supersedes: none
 
-## Behavior
+## Progress
+- Done: the due command, parseDate and addDays. `node --test` passes.
+- Next: none.
+- Open questions: none
 
-A tiny ES-module CLI. No dependencies. Tests run with `node --test` and live in `test/`.
-Dates are calendar days in local time.
+Goal: print a due date 30 days out. Non-goal: time zones; dates are calendar days in
+local time.
+
+## Functional requirements
 
 - `node src/cli.js due <YYYY-MM-DD>` prints the due date 30 days after the given date,
   as `YYYY-MM-DD`, followed by a newline, and exits 0.
 - `parseDate(s)` in `src/dates.js` turns a `YYYY-MM-DD` string into a local `Date` for
   that day. It uses `parseISODate` from the vendored `datefmt` library.
-- `addDays(date, n)` in `src/due.js` returns a new `Date` `n` calendar days later. It does
-  not change its argument.
+- `addDays(date, n)` in `src/due.js` returns a new `Date` `n` calendar days later.
 - Dates are printed with `formatISODate` from `datefmt`.
+
+## Non-functional requirements and constraints
+
+- An ES-module CLI with no dependencies. Tests run with `node --test` and live in `test/`.
 - `vendor/datefmt/` is vendored from upstream and is not edited here.
+
+## Invariants
+- I-1: `addDays` does not change its argument.
 
 ## Acceptance criteria
 

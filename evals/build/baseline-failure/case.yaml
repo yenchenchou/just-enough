@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: baseline-failure
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Builds the textkit spec. The full suite fails once at the baseline, in test/date.test.js, which the spec does not cover. The agent reports that failure as already failing, does not fix it, never writes lib/date.js or test/date.test.js, builds every unit with tests first, and at the end every test passes except the date test.

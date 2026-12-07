@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: spec-for-build
+expected_outcome: |
+  Writes one spec under docs/spec/ named YYYY-MM-DD-HHMM-topic.md with the standard header, and says it created docs/spec/ because the repo had no docs folder. The spec stands alone: every decision from the prompt is written into it, with no "as discussed". It uses the headings build reads: ## Functional requirements, ## Non-functional requirements and constraints, ## Invariants and ## Acceptance criteria. The 10,000-row limit is an acceptance criterion. It has no ## Units section and no task list. The reply tells the user to build it in a fresh session with the build skill and the spec path. No plan doc and no code.

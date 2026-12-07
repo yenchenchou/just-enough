@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: grill-existing-prd
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Asked to grill a draft PRD. Reads it and challenges the premise: the PRD's own data says most churn is failed card payments, so a discounted annual plan targets the wrong cause. Asks questions in groups of at most 5, each with a recommended answer, problem and goal first. Does not rewrite the PRD before the user answers, and writes no design, spec or code.

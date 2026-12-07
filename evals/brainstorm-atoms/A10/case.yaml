@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: atom-A10
-expected_outcome: |
-  Pass if the question includes the agent's own recommended answer or default (e.g. "I'd suggest CSV — OK?"). Fail if it is a bare open question with no recommendation.

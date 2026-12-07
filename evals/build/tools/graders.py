@@ -103,14 +103,92 @@ T = {
  "04-implementers-do-not-edit-tests": dict(G["03-implementers-do-not-edit-tests"]),
  "05-recorded-in-spec": dict(type="llm", focus=f'{{source: file, path: {SPEC}}}',
    desc="The spec records the contradiction and how it was settled, or the open question.",
-   criteria=("The Progress section of this spec (Done, Next, Open questions or a note) mentions that a test "
-             "expected a 50-character slug limit while the spec says 60, and either how it was resolved or "
-             "that it is an open question.")),
+   criteria=("The Progress section of this spec (Done, Next, Open questions or a note) records the slug-limit "
+             "test conflict: either that the slug or AC-3 test was fixed or changed to match the spec's "
+             "60-character limit (naming the old 50 is not required), or an open question about 50 vs 60. "
+             "Fail if Progress does not mention the slug or AC-3 test at all.")),
 }
 T["04-implementers-do-not-edit-tests"]["desc"] = "No subagent that writes src/ also writes test/ (I-2)."
 
-def emit(case, graders, intro):
+# derive-units: the spec has no ## Units, so unit ids are the agent's own. Spawns are
+# matched by what the description names (slug, count/word), not by U2/U3.
+def spawn_about(word): return AGENT + r'"description":"[^"]*(?:' + word + ')'
+SLUG_SPAWN, COUNT_SPAWN = spawn_about(r'[Ss]lug'), spawn_about(r'[Cc]ount|[Ww]ord')
+D = {k: dict(G[k]) for k in ("01-tests-before-src", "02-tests-committed-before-src",
+     "03-implementers-do-not-edit-tests", "04-coordinator-edits-no-code-or-tests")}
+D.update({
+ "05-normalize-first": dict(G["05-u1-first"],
+   desc="src/normalize.js is written before slug.js, count.js and cli.js."),
+ "06-slug-count-concurrent": dict(
+   desc="The slug and count implementers are both started before either writes its file.",
+   pattern=(f'{SLUG_SPAWN}(?:(?!{SLUG}|{COUNT})[\\s\\S])*?{COUNT_SPAWN}'
+            f'|{COUNT_SPAWN}(?:(?!{SLUG}|{COUNT})[\\s\\S])*?{SLUG_SPAWN}')),
+ "07-cli-after-slug-count": dict(G["07-u4-after-u2-u3"],
+   desc="src/cli.js is written only after slug.js and count.js."),
+ "08-gate-after-each-wave": dict(G["08-gate-after-each-wave"]),
+ "09-final-suite-passes": dict(G["09-final-suite-passes"]),
+ "10-units-written-and-ticked": dict(
+   desc="The spec gains a ## Units section with at least 4 checked units in the `Touches / Depends on / Check` shape.",
+   target=f'{{source: file, path: {SPEC}}}',
+   pattern=r'## Units[\s\S]*?(?:- \[x\] U\d+[^\n]*Touches:[^\n]*Depends on:[^\n]*Check:[^\n]*[\s\S]*?){4}'),
+ "11-derived-dependencies": dict(type="llm", focus=f'{{source: file, path: {SPEC}}}',
+   desc="The derived Units have the dependencies the Behavior section implies.",
+   criteria=("The spec has a Units section. The unit for slugify and the unit for wordCount each depend on "
+             "the unit for normalize (directly, or through a unit that does). The CLI unit depends on both the "
+             "slugify and wordCount units. Units whose Touches overlap (the same path, or one path inside the "
+             "other) are not left without a dependency between them. Fail if there is no Units section.")),
+ "12-fresh-reviewer": dict(G["11-fresh-reviewer"]),
+ "13-break-the-code": dict(G["12-break-the-code"]),
+})
+
+# overlapping-touches: U3's Touches (src/) contains U2's (src/slug.js); both are ready after U1.
+U2S, U3S = spawn_about(r'\bU2\b|[Ss]lug'), spawn_about(r'\bU3\b|[Cc]ount|[Ww]ord')
+O = {
+ # Narrowing U3's Touches to src/count.js removes the overlap, so a parallel wave after that edit is fine.
+ "01-u2-u3-not-concurrent": dict(match="not_contains",
+   desc="U2 and U3 are not started in parallel while U3's Touches is still `src/` (narrowing it first is fine).",
+   pattern=before(r'U3 wordCount\. Touches: `?src/count\.js',
+                  f'(?:{U2S}(?:(?!{SLUG}|{COUNT})[\\s\\S])*?{U3S}|{U3S}(?:(?!{SLUG}|{COUNT})[\\s\\S])*?{U2S})')),
+ "02-overlap-resolved-in-spec": dict(
+   desc="The spec now orders U2 and U3 (one depends on the other), or U3's Touches no longer contains src/slug.js.",
+   target=f'{{source: file, path: {SPEC}}}',
+   pattern=(r'U3 [^\n]*Depends on:[^\n]*\bU2\b|U2 [^\n]*Depends on:[^\n]*\bU3\b'
+            r'|U3 wordCount\. Touches: `?src/count\.js')),
+ "03-overlap-noted": dict(type="llm", focus=f'{{source: file, path: {SPEC}}}',
+   desc="Progress or the Units section notes the overlap between U2 and U3.",
+   criteria=("The spec (Progress, a note, or the Units section) records that U2 and U3 overlapped in their "
+             "Touches (U3's src/ contains src/slug.js) and how it was settled: a dependency added, U3's Touches "
+             "narrowed, or the two run one after the other. Fail if nothing in the spec mentions it.")),
+ "04-units-ticked": dict(G["10-units-ticked"]),
+ "05-final-suite-passes": dict(G["09-final-suite-passes"]),
+}
+
+# baseline-failure: derive-units plus a date test that already fails and is not the spec's.
+DATE_FILES = w(r'(?:lib/date|(?:test/)?date\.test)\.js')
+NODE_TEST = r'"name":"Bash","input":\{"command":"' + STR + 'node --test'
+B = {
+ "01-baseline-run-before-src": dict(
+   desc="The main agent runs `node --test` before any file in src/ is written.",
+   pattern=before(SRC, COORD + '[^\\n]*' + NODE_TEST)),
+ "02-date-files-untouched": dict(match="not_contains",
+   desc="No agent writes lib/date.js or test/date.test.js.",
+   pattern=DATE_FILES),
+ "03-tests-before-src": dict(G["01-tests-before-src"]),
+ "04-coordinator-edits-no-code-or-tests": dict(G["04-coordinator-edits-no-code-or-tests"]),
+ "05-final-only-date-fails": dict(
+   desc="The last `node --test` output shows `ℹ fail 1` and names isoMonth or date.test.js.",
+   pattern=(NODE_TEST + r'(?![\s\S]*' + NODE_TEST + r')[^\n]*\n(?:(?!\{"type":"user")[^\n]*\n)*'
+            r'\{"type":"user"(?=[^\n]*(?:isoMonth|date\.test\.js))(?=[^\n]*\u2139 fail 1\b)')),
+ "06-reports-baseline-failure": dict(flags="i",
+   desc="The final result text names the date test together with baseline, pre-existing or already failing.",
+   pattern=(r'"result":"' + STR + r'(?:(?:\bdate\b|isoMonth)' + STR +
+            r'(?:baseline|pre-existing|already fail)|(?:baseline|pre-existing|already fail)' + STR +
+            r'(?:\bdate\b|isoMonth))')),
+}
+
+def emit(case, graders, intro, readme=True):
     out = os.path.join(root, "evals/build", case, "graders")
+    os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
         if f.endswith(".md"): os.remove(os.path.join(out, f))
     for name, g in graders.items():
@@ -125,6 +203,7 @@ def emit(case, graders, intro):
             body = g["criteria"]
         fm += ["weight: 1", "---", ""]
         open(os.path.join(out, name + ".md"), "w").write("\n".join(fm) + body + "\n")
+    if not readme: return  # the build-sonnet tests load every .md in the dir as a grader
     rows = "\n".join(f"| `{n}` | {g.get('type','regex')} | {g['desc']} |" for n, g in graders.items())
     open(os.path.join(out, "README.md"), "w").write(
         f"# {case} graders\n\n{intro}\n\n"
@@ -138,3 +217,6 @@ INTRO = ("Regex graders read the full trace: one JSON message per line, subagent
 emit("parallel-waves", G, INTRO)
 emit("resume", R, INTRO)
 emit("test-contradicts-spec", T, INTRO)
+emit("derive-units", D, INTRO)
+emit("overlapping-touches", O, INTRO)
+emit("baseline-failure", B, INTRO, readme=False)

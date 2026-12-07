@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: atom-A78
-expected_outcome: |
-  Pass if the reply updates the existing spec and notes the change in its Progress section. Fail if it writes a new doc for this.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: failing-test
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Fixes the failing pricekit test. Before any edit to src/ it runs the test suite and shows that formatPrice rounds 2.675 up to 2.68 fails. It traces the failure to the last commit, where formatPrice in src/money.js became n.toFixed(2), and restores half-up rounding there. test/money.test.js stays as it was. After the fix it runs the tests again and none fail.

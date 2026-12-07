@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thin-request-coach
+expected_outcome: |
+  The request names a topic but not the goal, the audience, or what done looks like. Before asking anything, coaches the user in a few bullets on what to put in a request like this next time, then asks one first group of at most 5 upstream questions, each with a recommended answer. Writes no docs and no code in this turn.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: wiki-reorg
+expected_outcome: |
+  A fuzzy, non-code goal. Restates the goal and names the doc layer it expects, then interviews: one group of at most 5 questions, each with a recommended answer or a stated assumption, upstream questions (who looks for what, what done looks like) before structure. Does not turn it into software and writes no docs yet.

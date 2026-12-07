@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: units-absent
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Builds the ledgerkit spec: every behavior and acceptance criterion in the spec is implemented, subagents do the implementation, in parallel where the work allows it, and the final node --test run passes.

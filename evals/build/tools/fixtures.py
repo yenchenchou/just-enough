@@ -145,6 +145,21 @@ test("AC-5 unknown command exits 2", () => {
 });
 '''
 
+DATE_SRC = '''export function isoMonth(d) {
+  const m = String(d.getMonth()).padStart(2, "0");
+  return `${d.getFullYear()}-${m}`;
+}
+'''
+
+T_DATE = '''import { test } from "node:test";
+import assert from "node:assert/strict";
+import { isoMonth } from "../lib/date.js";
+
+test("isoMonth gives YYYY-MM", () => {
+  assert.equal(isoMonth(new Date(2026, 0, 15)), "2026-01");
+});
+'''
+
 def heredoc(path, content):
     tag = "EOF_" + path.replace("/", "_").replace(".", "_").replace("-", "_").upper()
     return f"mkdir -p \"$(dirname '{path}')\"\ncat > '{path}' <<'{tag}'\n{content}{tag}\n"
@@ -164,6 +179,25 @@ cases = {
     files={"test/normalize.test.js": T_NORMALIZE, "test/slug.test.js": T_SLUG_WRONG,
            "test/count.test.js": T_COUNT, "test/cli.test.js": T_CLI},
     msg="spec and acceptance tests"),
+  # The spec as brainstorm writes it now: no ## Units. build derives them.
+  "derive-units": dict(
+    spec=SPEC.format(done="spec written", next="build the spec", u1=" ").split("\n## Units")[0],
+    files={},
+    msg="spec"),
+  # derive-units plus a date helper whose test already fails (the planted bug: no + 1).
+  # lib/ and test/date.test.js are committed before the spec; the spec does not name them.
+  "baseline-failure": dict(
+    spec=SPEC.format(done="spec written", next="build the spec", u1=" ").split("\n## Units")[0],
+    files={},
+    pre_files={"lib/date.js": DATE_SRC, "test/date.test.js": T_DATE},
+    pre_msg="date helper",
+    msg="spec"),
+  # U2 and U3 are both ready after U1, and U3's Touches (src/) contains U2's (src/slug.js).
+  "overlapping-touches": dict(
+    spec=SPEC.format(done="spec written", next="U1", u1=" ").replace(
+        "U3 wordCount. Touches: `src/count.js`.", "U3 wordCount. Touches: `src/`."),
+    files={},
+    msg="spec"),
 }
 
 for name, c in cases.items():
@@ -171,11 +205,17 @@ for name, c in cases.items():
     os.makedirs(d, exist_ok=True)
     out = "#!/usr/bin/env bash\nset -euo pipefail\n"
     out += heredoc("package.json", PKG)
+    if c.get("pre_files"):
+        for p, content in c["pre_files"].items():
+            out += heredoc(p, content)
+        out += ("git init -q\ngit config user.email eval@example.com\ngit config user.name eval\n"
+                f"git add -A\ngit commit -qm \"{c['pre_msg']}\"\n")
     out += heredoc(SPEC_PATH, c["spec"])
     for p, content in c["files"].items():
         out += heredoc(p, content)
-    out += ("git init -q\ngit config user.email eval@example.com\ngit config user.name eval\n"
-            f"git add -A\ngit commit -qm \"{c['msg']}\"\n")
+    if not c.get("pre_files"):
+        out += "git init -q\ngit config user.email eval@example.com\ngit config user.name eval\n"
+    out += f"git add -A\ngit commit -qm \"{c['msg']}\"\n"
     with open(os.path.join(d, "fixture.sh"), "w") as f:
         f.write(out)
     os.chmod(os.path.join(d, "fixture.sh"), 0o755)
