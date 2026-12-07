@@ -1,4 +1,6 @@
-![Lean Harness: from product idea to working code, with just enough process. Every rule earns its place in an eval.](.github/social-preview.png)
+# Lean Harness
+
+**From product idea to working code, with just enough process. Every rule earns its place in an eval.**
 
 A small, light harness (a Claude Code plugin, for now) that helps you go from a product
 idea to working code, including the non-coding product design in between, such as
