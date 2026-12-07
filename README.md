@@ -1,8 +1,4 @@
-<img src=".claude-plugin/icon.png" alt="" width="88" align="right">
-
-# Lean Harness
-
-**From product idea to working code, with just enough process. Every rule earns its place in an eval.**
+![Lean Harness: from product idea to working code, with just enough process. Every rule earns its place in an eval.](.github/social-preview.png)
 
 A small, light harness (a Claude Code plugin, for now) that helps you go from a product
 idea to working code, including the non-coding product design in between, such as
@@ -127,6 +123,11 @@ Each skill is run on realistic tasks twice: **with** the plugin and **without** 
 same model, no skill). Checks (graders) score each run. The score is the share of
 checks passed, averaged over 3 runs per case. The full method is in
 [How the evals work](evals/README.md).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/results-dark.svg">
+  <img alt="Eval scores with and without the plugin. With the plugin: brainstorm 0.98 vs 0.62, build 0.98 vs 0.48 and 0.97 vs 0.54, bug-fix 0.96 to 1.00 vs 0.53 to 0.62. unknown is mixed: 0.60 vs 0.33 on one case, 0.87 vs 1.00 on the other." src=".github/readme/results-light.svg" width="820">
+</picture>
 
 | Skill                           | Model, effort      | Cases × runs | With plugin | Without  | Gain  |
 | ------------------------------- | ------------------ | ------------ | ----------- | -------- | ----- |
