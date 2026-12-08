@@ -3,7 +3,9 @@
 
 - Every folder under plugins/just-enough/skills/ holds a SKILL.md whose
   frontmatter `name` matches the folder and whose `description` is not empty.
-- marketplace.json lists the plugin under the same name plugin.json gives it.
+- Every tool's plugin manifest (Claude Code, Cursor, Codex, Gemini CLI) has the
+  same name and version, every marketplace lists the plugin's folder, and the
+  repo-root `skills` link (for Gemini CLI) points at the plugin's skills.
 - Every eval case (a case.yaml under evals/) is named after its folder, has a
   prompt.md and at least one grader, and its scaffold_script exists.
 
@@ -64,14 +66,41 @@ def check_skills() -> None:
             problems.append(f"{rel}/SKILL.md: empty description")
 
 
+PLUGIN_MANIFESTS = [  # one per tool; all must agree with Claude Code's on name and version
+    PLUGIN / ".claude-plugin/plugin.json",
+    PLUGIN / ".cursor-plugin/plugin.json",
+    PLUGIN / ".codex-plugin/plugin.json",
+    ROOT / "gemini-extension.json",
+]
+MARKETPLACES = {  # file -> how its plugin entry names the plugin folder
+    ROOT / ".claude-plugin/marketplace.json": lambda e: e.get("source"),
+    ROOT / ".cursor-plugin/marketplace.json": lambda e: e.get("source"),
+    ROOT / ".agents/plugins/marketplace.json": lambda e: (e.get("source") or {}).get("path"),
+}
+
+
 def check_manifests() -> None:
-    plugin = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text())
-    market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
-    names = [p.get("name") for p in market.get("plugins", [])]
-    if plugin.get("name") not in names:
-        problems.append(
-            f"marketplace.json: lists {names}, not plugin.json's name '{plugin.get('name')}'"
-        )
+    claude = json.loads(PLUGIN_MANIFESTS[0].read_text())
+    for path in PLUGIN_MANIFESTS[1:]:
+        other = json.loads(path.read_text())
+        for key in ("name", "version"):
+            if other.get(key) != claude.get(key):
+                problems.append(
+                    f"{path.relative_to(ROOT)}: {key} '{other.get(key)}' is not "
+                    f"Claude Code plugin.json's '{claude.get(key)}'"
+                )
+    for path, source_of in MARKETPLACES.items():
+        rel = path.relative_to(ROOT)
+        entries = {e.get("name"): e for e in json.loads(path.read_text()).get("plugins", [])}
+        entry = entries.get(claude.get("name"))
+        if entry is None:
+            problems.append(f"{rel}: lists {list(entries)}, not '{claude.get('name')}'")
+        elif (ROOT / str(source_of(entry))).resolve() != PLUGIN.resolve():
+            problems.append(f"{rel}: source '{source_of(entry)}' is not {PLUGIN.relative_to(ROOT)}")
+    # Gemini CLI reads skills only from <repo root>/skills, so that is a link to the plugin's.
+    link = ROOT / "skills"
+    if not link.is_symlink() or link.resolve() != (PLUGIN / "skills").resolve():
+        problems.append("skills: must be a symlink to plugins/just-enough/skills (for Gemini CLI)")
 
 
 def check_evals() -> None:

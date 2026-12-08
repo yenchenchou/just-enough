@@ -1,0 +1,20 @@
+{
+  "name": "just-enough",
+  "interface": {
+    "displayName": "Just Enough"
+  },
+  "plugins": [
+    {
+      "name": "just-enough",
+      "source": {
+        "source": "local",
+        "path": "./plugins/just-enough"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

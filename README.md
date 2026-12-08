@@ -2,7 +2,8 @@
 
 **From product idea to working code, with just enough process. Every rule earns its place in an eval.**
 
-A small, light harness (a Claude Code plugin, for now) that helps you go from a product
+A small, light harness (a Claude Code plugin that also installs in Codex, Copilot CLI,
+Cursor and Gemini CLI) that helps you go from a product
 idea to working code, including the non-coding product design in between, such as
 PRDs and design docs.
 
@@ -40,6 +41,8 @@ high) effort, not only on the largest model at its highest setting.
 
 ## Install
 
+### Claude Code
+
 ```text
 /plugin install just-enough --marketplace yenchenchou/just-enough
 ```
@@ -53,6 +56,59 @@ On Claude Code older than 2.1.275, use two steps:
 
 If you also keep your own copies of these skills in `~/.claude/skills/`, remove them
 after you install the plugin. Two copies with the same description compete for the trigger.
+
+### Other tools (installs, not evaluated)
+
+The skills are evaluated on Claude only. In the tools below they install, but nobody
+has run them there yet (see the [roadmap](#roadmap)). Every tool reads the same
+[`plugins/just-enough/skills/`](plugins/just-enough/skills/) folder.
+
+#### Codex CLI
+
+```text
+codex plugin marketplace add yenchenchou/just-enough
+codex plugin add just-enough@just-enough
+```
+
+Or add the marketplace, then pick the plugin in `/plugins`. Start a new session
+after you install.
+
+#### GitHub Copilot CLI
+
+```text
+copilot plugin marketplace add yenchenchou/just-enough
+copilot plugin install just-enough@just-enough
+```
+
+#### Gemini CLI
+
+```text
+gemini extensions install https://github.com/yenchenchou/just-enough
+```
+
+#### Cursor
+
+The plugin is not in the Cursor marketplace yet. Until it is, install it as a
+local plugin, then reload the window:
+
+```text
+git clone https://github.com/yenchenchou/just-enough
+cp -R just-enough/plugins/just-enough ~/.cursor/plugins/local/just-enough
+```
+
+On a Teams or Enterprise plan, an admin can also import this repo as a team
+marketplace instead.
+
+`brainstorm` and `build` should run only when you call them. Not every tool can
+keep them that way:
+
+| Tool        | How they stay call-only                               | Call a skill as           |
+| ----------- | ----------------------------------------------------- | ------------------------- |
+| Claude Code | `disable-model-invocation: true` in `SKILL.md`        | `/just-enough:brainstorm` |
+| Cursor      | the same field                                        | `/brainstorm`             |
+| Codex CLI   | `agents/openai.yaml` with `allow_implicit_invocation` | `$brainstorm`             |
+| Gemini CLI  | not supported: the model may start them on its own    | ask for the skill by name |
+| Copilot CLI | not confirmed: the model may start them on its own    | `/brainstorm`             |
 
 ## Quick start
 
@@ -143,7 +199,10 @@ Per-case scores, costs, and the table of results with notes are in
 - You want the same plan, test and review flow on every task.
 - You want a large library of named product frameworks, such as pricing, canvases or
 market sizing.
-- You use a tool other than Claude Code today. See the [roadmap](#roadmap).
+- You want a harness that is measured in a tool other than Claude Code. The skills
+install in Codex, Copilot CLI, Cursor and Gemini CLI (see
+[Other tools](#other-tools-installs-not-evaluated)), but they are not evaluated
+there yet. See the [roadmap](#roadmap).
 
 ### What it lacks
 
@@ -198,17 +257,20 @@ To use it, add it to your `CLAUDE.md`:
 
 ## Roadmap
 
-Today the harness is built and evaluated on Claude only. The skills are plain
-`SKILL.md` files, so other tools may be able to load them, but none has been tried.
-One folder, `plugins/just-enough/skills/`, stays the source, and a tool gets its own
-plugin manifest only after the skills have been run in it.
+Today the harness is built and evaluated on Claude only. One folder,
+`plugins/just-enough/skills/`, stays the source. Each tool gets a small manifest
+that points at that folder, so you can install the skills there now (see
+[Other tools](#other-tools-installs-not-evaluated)). A manifest only means the
+skills install. A tool counts as supported only after the skills have been run
+and evaluated in it.
 
-| Stage | Work                                                             | What it lets us say |
-| ----- | ---------------------------------------------------------------- | ------------------- |
-| Now   | Evals on Claude Sonnet and Opus                                  | Measured on Claude  |
-| Next  | Load the skills in Codex CLI, run each one, add a Codex manifest | Runs in Codex       |
-| Then  | An outcome eval on an OpenAI model, graded by hidden tests       | Measured on OpenAI  |
-| Later | Other tools and providers, as users ask                          | Nothing yet         |
+| Stage | Work                                                                 | What it lets us say |
+| ----- | -------------------------------------------------------------------- | ------------------- |
+| Now   | Evals on Claude Sonnet and Opus                                      | Measured on Claude  |
+| Next  | Run each skill in Codex CLI                                          | Runs in Codex       |
+| Then  | An outcome eval on an OpenAI model, graded by hidden tests           | Measured on OpenAI  |
+| Then  | Run each skill in Gemini CLI, then an outcome eval on a Gemini model | Measured on Gemini  |
+| Later | Other tools and providers, as users ask                              | Nothing yet         |
 
 ## Credits and inspiration
 

@@ -1,0 +1,20 @@
+{
+  "name": "just-enough",
+  "version": "0.1.0",
+  "description": "From product idea to working code, with just enough process. Four skills, each rule checked by a with/without eval: brainstorm, build, bug-fix and unknown. Evaluated on Claude only so far.",
+  "author": {
+    "name": "yenchenchou",
+    "url": "https://github.com/yenchenchou"
+  },
+  "homepage": "https://github.com/yenchenchou/just-enough",
+  "repository": "https://github.com/yenchenchou/just-enough",
+  "license": "MIT",
+  "keywords": ["brainstorm", "planning", "prd", "design-doc", "spec", "bug-fix", "evals"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Just Enough",
+    "shortDescription": "Idea to working code: brainstorm, build, bug-fix, unknown",
+    "developerName": "yenchenchou",
+    "category": "Developer Tools"
+  }
+}
