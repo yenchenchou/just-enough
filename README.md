@@ -1,6 +1,13 @@
-# Just Enough
+<p align="center">
+  <img src=".github/readme/icon.png" width="96" alt="">
+</p>
 
-**From product idea to working code, with just enough process. Every rule earns its place in an eval.**
+<h1 align="center">Just Enough</h1>
+
+<p align="center">
+  <b>From product idea to working code, with just enough process.</b><br>
+  Every rule earns its place in an eval.
+</p>
 
 A small, light harness (a Claude Code plugin that also installs in Codex, Copilot CLI,
 Cursor and Gemini CLI) that helps you go from a product
