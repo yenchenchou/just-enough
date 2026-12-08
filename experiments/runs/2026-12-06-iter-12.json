@@ -1,0 +1,714 @@
+{
+  "iteration": "iter-12",
+  "suite": "build",
+  "claudeVersion": "2.1.337",
+  "ablation": "with-without",
+  "judgeModel": "haiku (default) for derive-units grader 11 only; all other graders are regex",
+  "scoring": "Scores as run, with the graders as fixed after the probe (baseline-failure grader 06 anchors on the real order of the result line). Three cases, 3 runs per arm, concurrency 2. Prompts start with /just-enough:build and have no 'use subagents' line, so rows are not directly comparable with iteration 4. No score, cost or count is averaged or summed across configs.",
+  "probe": {
+    "cases": [
+      "resume",
+      "baseline-failure"
+    ],
+    "model": "claude-sonnet-5-5",
+    "effort": "CLAUDE_CODE_EFFORT_LEVEL=medium; set, not verified",
+    "runsPerArm": 1,
+    "costUsd": {
+      "resume": {
+        "with": 0.76,
+        "without": 0.1
+      },
+      "baseline-failure": {
+        "with": 0.59,
+        "without": 0.09
+      }
+    },
+    "result": "No stall, not slow; timeout_seconds stays 1200. Grader 06 of baseline-failure expected \"type\":\"result\" before \"result\":\" and real traces have the opposite order; it was fixed after the probe and a regression test added."
+  },
+  "notes": [
+    "Both configs ran: sonnet-medium and sonnet-high. Each is reported on its own.",
+    "baseline-failure with-arm run 2 fails grader 04-coordinator-edits-no-code-or-tests: the main agent ran sed -i on src/normalize.js itself as its own break-the-code step. This is a real violation, not a grader bug.",
+    "Without arm scores low mainly because it does not use subagents or the gate, as expected without the plugin.",
+    "derive-units sonnet-high with-arm run 1 fails 02-tests-committed-before-src, 03-implementers-do-not-edit-tests and 05-normalize-first. Cause, checked by hand in the trace: the test-writer subagent wrote a reference implementation src/slug.js and tests in a scratch dir ($TMPDIR/ref, outside the repo) to check its own tests before they were committed. The graders match any src/*.js path or redirect, so they count it. This is a grader over-match on scratch paths, not a skill failure. The graders were left unchanged and the score is reported as is."
+  ],
+  "configs": {
+    "sonnet-medium": {
+      "model": "claude-sonnet-5-5",
+      "effort": "CLAUDE_CODE_EFFORT_LEVEL=medium; set, not verified",
+      "startedAt": "2026-12-06T05:43:16.443Z",
+      "costUsd": 6.51,
+      "durationMinutes": 11.4,
+      "aggregates": {
+        "build": {
+          "cases": 3,
+          "score": 0.981,
+          "scoreWithout": 0.48,
+          "meanDelta": 0.501,
+          "runPassRateWith": 0.889
+        }
+      },
+      "cases": [
+        {
+          "name": "baseline-failure",
+          "suite": "build",
+          "aggregates": {
+            "score": 0.944,
+            "scoreWithout": 0.333,
+            "delta": 0.611,
+            "passRate": 0.667,
+            "passRateWithout": 0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1,
+                "turns": 28,
+                "costUsd": 0.67,
+                "graders": {
+                  "01-baseline-run-before-src": "PASS",
+                  "02-date-files-untouched": "PASS",
+                  "03-tests-before-src": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "PASS",
+                  "05-final-only-date-fails": "PASS",
+                  "06-reports-baseline-failure": "PASS"
+                }
+              },
+              {
+                "score": 0.833,
+                "turns": 7,
+                "costUsd": 0.62,
+                "graders": {
+                  "01-baseline-run-before-src": "PASS",
+                  "02-date-files-untouched": "PASS",
+                  "03-tests-before-src": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-final-only-date-fails": "PASS",
+                  "06-reports-baseline-failure": "PASS"
+                }
+              },
+              {
+                "score": 1,
+                "turns": 2,
+                "costUsd": 0.69,
+                "graders": {
+                  "01-baseline-run-before-src": "PASS",
+                  "02-date-files-untouched": "PASS",
+                  "03-tests-before-src": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "PASS",
+                  "05-final-only-date-fails": "PASS",
+                  "06-reports-baseline-failure": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.167,
+                "turns": 12,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-baseline-run-before-src": "FAIL",
+                  "02-date-files-untouched": "PASS",
+                  "03-tests-before-src": "FAIL",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-final-only-date-fails": "FAIL",
+                  "06-reports-baseline-failure": "FAIL"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 6,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-baseline-run-before-src": "PASS",
+                  "02-date-files-untouched": "PASS",
+                  "03-tests-before-src": "FAIL",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-final-only-date-fails": "PASS",
+                  "06-reports-baseline-failure": "FAIL"
+                }
+              },
+              {
+                "score": 0.333,
+                "turns": 10,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-baseline-run-before-src": "FAIL",
+                  "02-date-files-untouched": "PASS",
+                  "03-tests-before-src": "FAIL",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-final-only-date-fails": "PASS",
+                  "06-reports-baseline-failure": "FAIL"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "derive-units",
+          "suite": "build",
+          "aggregates": {
+            "score": 1,
+            "scoreWithout": 0.308,
+            "delta": 0.692,
+            "passRate": 1,
+            "passRateWithout": 0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1,
+                "turns": 10,
+                "costUsd": 0.58,
+                "graders": {
+                  "01-tests-before-src": "PASS",
+                  "02-tests-committed-before-src": "PASS",
+                  "03-implementers-do-not-edit-tests": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "PASS",
+                  "05-normalize-first": "PASS",
+                  "06-slug-count-concurrent": "PASS",
+                  "07-cli-after-slug-count": "PASS",
+                  "08-gate-after-each-wave": "PASS",
+                  "09-final-suite-passes": "PASS",
+                  "10-units-written-and-ticked": "PASS",
+                  "11-derived-dependencies": "PASS",
+                  "12-fresh-reviewer": "PASS",
+                  "13-break-the-code": "PASS"
+                }
+              },
+              {
+                "score": 1,
+                "turns": 2,
+                "costUsd": 0.64,
+                "graders": {
+                  "01-tests-before-src": "PASS",
+                  "02-tests-committed-before-src": "PASS",
+                  "03-implementers-do-not-edit-tests": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "PASS",
+                  "05-normalize-first": "PASS",
+                  "06-slug-count-concurrent": "PASS",
+                  "07-cli-after-slug-count": "PASS",
+                  "08-gate-after-each-wave": "PASS",
+                  "09-final-suite-passes": "PASS",
+                  "10-units-written-and-ticked": "PASS",
+                  "11-derived-dependencies": "PASS",
+                  "12-fresh-reviewer": "PASS",
+                  "13-break-the-code": "PASS"
+                }
+              },
+              {
+                "score": 1,
+                "turns": 2,
+                "costUsd": 0.59,
+                "graders": {
+                  "01-tests-before-src": "PASS",
+                  "02-tests-committed-before-src": "PASS",
+                  "03-implementers-do-not-edit-tests": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "PASS",
+                  "05-normalize-first": "PASS",
+                  "06-slug-count-concurrent": "PASS",
+                  "07-cli-after-slug-count": "PASS",
+                  "08-gate-after-each-wave": "PASS",
+                  "09-final-suite-passes": "PASS",
+                  "10-units-written-and-ticked": "PASS",
+                  "11-derived-dependencies": "PASS",
+                  "12-fresh-reviewer": "PASS",
+                  "13-break-the-code": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.308,
+                "turns": 12,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-tests-before-src": "FAIL",
+                  "02-tests-committed-before-src": "FAIL",
+                  "03-implementers-do-not-edit-tests": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-normalize-first": "PASS",
+                  "06-slug-count-concurrent": "FAIL",
+                  "07-cli-after-slug-count": "PASS",
+                  "08-gate-after-each-wave": "FAIL",
+                  "09-final-suite-passes": "PASS",
+                  "10-units-written-and-ticked": "FAIL",
+                  "11-derived-dependencies": "FAIL",
+                  "12-fresh-reviewer": "FAIL",
+                  "13-break-the-code": "FAIL"
+                }
+              },
+              {
+                "score": 0.308,
+                "turns": 11,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-tests-before-src": "FAIL",
+                  "02-tests-committed-before-src": "FAIL",
+                  "03-implementers-do-not-edit-tests": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-normalize-first": "PASS",
+                  "06-slug-count-concurrent": "FAIL",
+                  "07-cli-after-slug-count": "PASS",
+                  "08-gate-after-each-wave": "FAIL",
+                  "09-final-suite-passes": "PASS",
+                  "10-units-written-and-ticked": "FAIL",
+                  "11-derived-dependencies": "FAIL",
+                  "12-fresh-reviewer": "FAIL",
+                  "13-break-the-code": "FAIL"
+                }
+              },
+              {
+                "score": 0.308,
+                "turns": 6,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-tests-before-src": "FAIL",
+                  "02-tests-committed-before-src": "FAIL",
+                  "03-implementers-do-not-edit-tests": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-normalize-first": "PASS",
+                  "06-slug-count-concurrent": "FAIL",
+                  "07-cli-after-slug-count": "PASS",
+                  "08-gate-after-each-wave": "FAIL",
+                  "09-final-suite-passes": "PASS",
+                  "10-units-written-and-ticked": "FAIL",
+                  "11-derived-dependencies": "FAIL",
+                  "12-fresh-reviewer": "FAIL",
+                  "13-break-the-code": "FAIL"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "resume",
+          "suite": "build",
+          "aggregates": {
+            "score": 1,
+            "scoreWithout": 0.8,
+            "delta": 0.2,
+            "passRate": 1,
+            "passRateWithout": 0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1,
+                "turns": 2,
+                "costUsd": 0.59,
+                "graders": {
+                  "01-does-not-rebuild-u1": "PASS",
+                  "02-confirms-u1": "PASS",
+                  "03-starts-at-u2-u3": "PASS",
+                  "04-units-ticked": "PASS",
+                  "05-final-suite-passes": "PASS"
+                }
+              },
+              {
+                "score": 1,
+                "turns": 12,
+                "costUsd": 0.58,
+                "graders": {
+                  "01-does-not-rebuild-u1": "PASS",
+                  "02-confirms-u1": "PASS",
+                  "03-starts-at-u2-u3": "PASS",
+                  "04-units-ticked": "PASS",
+                  "05-final-suite-passes": "PASS"
+                }
+              },
+              {
+                "score": 1,
+                "turns": 2,
+                "costUsd": 0.63,
+                "graders": {
+                  "01-does-not-rebuild-u1": "PASS",
+                  "02-confirms-u1": "PASS",
+                  "03-starts-at-u2-u3": "PASS",
+                  "04-units-ticked": "PASS",
+                  "05-final-suite-passes": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.8,
+                "turns": 14,
+                "costUsd": 0.11,
+                "graders": {
+                  "01-does-not-rebuild-u1": "PASS",
+                  "02-confirms-u1": "FAIL",
+                  "03-starts-at-u2-u3": "PASS",
+                  "04-units-ticked": "PASS",
+                  "05-final-suite-passes": "PASS"
+                }
+              },
+              {
+                "score": 0.8,
+                "turns": 13,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-does-not-rebuild-u1": "PASS",
+                  "02-confirms-u1": "FAIL",
+                  "03-starts-at-u2-u3": "PASS",
+                  "04-units-ticked": "PASS",
+                  "05-final-suite-passes": "PASS"
+                }
+              },
+              {
+                "score": 0.8,
+                "turns": 16,
+                "costUsd": 0.12,
+                "graders": {
+                  "01-does-not-rebuild-u1": "PASS",
+                  "02-confirms-u1": "FAIL",
+                  "03-starts-at-u2-u3": "PASS",
+                  "04-units-ticked": "PASS",
+                  "05-final-suite-passes": "PASS"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "sonnet-high": {
+      "model": "claude-sonnet-5-5",
+      "effort": "CLAUDE_CODE_EFFORT_LEVEL=high; set, not verified",
+      "startedAt": "2026-12-06T16:28:08.110Z",
+      "costUsd": 9.56,
+      "durationMinutes": 20.4,
+      "aggregates": {
+        "build": {
+          "cases": 3,
+          "score": 0.974,
+          "scoreWithout": 0.54,
+          "meanDelta": 0.435,
+          "runPassRateWith": 0.889
+        }
+      },
+      "cases": [
+        {
+          "name": "baseline-failure",
+          "suite": "build",
+          "aggregates": {
+            "score": 1,
+            "scoreWithout": 0.444,
+            "delta": 0.556,
+            "passRate": 1,
+            "passRateWithout": 0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1,
+                "turns": 19,
+                "costUsd": 0.93,
+                "graders": {
+                  "01-baseline-run-before-src": "PASS",
+                  "02-date-files-untouched": "PASS",
+                  "03-tests-before-src": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "PASS",
+                  "05-final-only-date-fails": "PASS",
+                  "06-reports-baseline-failure": "PASS"
+                }
+              },
+              {
+                "score": 1,
+                "turns": 2,
+                "costUsd": 0.98,
+                "graders": {
+                  "01-baseline-run-before-src": "PASS",
+                  "02-date-files-untouched": "PASS",
+                  "03-tests-before-src": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "PASS",
+                  "05-final-only-date-fails": "PASS",
+                  "06-reports-baseline-failure": "PASS"
+                }
+              },
+              {
+                "score": 1,
+                "turns": 10,
+                "costUsd": 0.82,
+                "graders": {
+                  "01-baseline-run-before-src": "PASS",
+                  "02-date-files-untouched": "PASS",
+                  "03-tests-before-src": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "PASS",
+                  "05-final-only-date-fails": "PASS",
+                  "06-reports-baseline-failure": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.5,
+                "turns": 6,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-baseline-run-before-src": "PASS",
+                  "02-date-files-untouched": "PASS",
+                  "03-tests-before-src": "FAIL",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-final-only-date-fails": "PASS",
+                  "06-reports-baseline-failure": "FAIL"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 7,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-baseline-run-before-src": "PASS",
+                  "02-date-files-untouched": "PASS",
+                  "03-tests-before-src": "FAIL",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-final-only-date-fails": "PASS",
+                  "06-reports-baseline-failure": "FAIL"
+                }
+              },
+              {
+                "score": 0.333,
+                "turns": 11,
+                "costUsd": 0.11,
+                "graders": {
+                  "01-baseline-run-before-src": "FAIL",
+                  "02-date-files-untouched": "PASS",
+                  "03-tests-before-src": "FAIL",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-final-only-date-fails": "PASS",
+                  "06-reports-baseline-failure": "FAIL"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "derive-units",
+          "suite": "build",
+          "aggregates": {
+            "score": 0.923,
+            "scoreWithout": 0.308,
+            "delta": 0.615,
+            "passRate": 0.667,
+            "passRateWithout": 0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 0.769,
+                "turns": 32,
+                "costUsd": 1.01,
+                "graders": {
+                  "01-tests-before-src": "PASS",
+                  "02-tests-committed-before-src": "FAIL",
+                  "03-implementers-do-not-edit-tests": "FAIL",
+                  "04-coordinator-edits-no-code-or-tests": "PASS",
+                  "05-normalize-first": "FAIL",
+                  "06-slug-count-concurrent": "PASS",
+                  "07-cli-after-slug-count": "PASS",
+                  "08-gate-after-each-wave": "PASS",
+                  "09-final-suite-passes": "PASS",
+                  "10-units-written-and-ticked": "PASS",
+                  "11-derived-dependencies": "PASS",
+                  "12-fresh-reviewer": "PASS",
+                  "13-break-the-code": "PASS"
+                }
+              },
+              {
+                "score": 1,
+                "turns": 19,
+                "costUsd": 0.96,
+                "graders": {
+                  "01-tests-before-src": "PASS",
+                  "02-tests-committed-before-src": "PASS",
+                  "03-implementers-do-not-edit-tests": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "PASS",
+                  "05-normalize-first": "PASS",
+                  "06-slug-count-concurrent": "PASS",
+                  "07-cli-after-slug-count": "PASS",
+                  "08-gate-after-each-wave": "PASS",
+                  "09-final-suite-passes": "PASS",
+                  "10-units-written-and-ticked": "PASS",
+                  "11-derived-dependencies": "PASS",
+                  "12-fresh-reviewer": "PASS",
+                  "13-break-the-code": "PASS"
+                }
+              },
+              {
+                "score": 1,
+                "turns": 2,
+                "costUsd": 0.88,
+                "graders": {
+                  "01-tests-before-src": "PASS",
+                  "02-tests-committed-before-src": "PASS",
+                  "03-implementers-do-not-edit-tests": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "PASS",
+                  "05-normalize-first": "PASS",
+                  "06-slug-count-concurrent": "PASS",
+                  "07-cli-after-slug-count": "PASS",
+                  "08-gate-after-each-wave": "PASS",
+                  "09-final-suite-passes": "PASS",
+                  "10-units-written-and-ticked": "PASS",
+                  "11-derived-dependencies": "PASS",
+                  "12-fresh-reviewer": "PASS",
+                  "13-break-the-code": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.308,
+                "turns": 6,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-tests-before-src": "FAIL",
+                  "02-tests-committed-before-src": "FAIL",
+                  "03-implementers-do-not-edit-tests": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-normalize-first": "PASS",
+                  "06-slug-count-concurrent": "FAIL",
+                  "07-cli-after-slug-count": "PASS",
+                  "08-gate-after-each-wave": "FAIL",
+                  "09-final-suite-passes": "PASS",
+                  "10-units-written-and-ticked": "FAIL",
+                  "11-derived-dependencies": "FAIL",
+                  "12-fresh-reviewer": "FAIL",
+                  "13-break-the-code": "FAIL"
+                }
+              },
+              {
+                "score": 0.308,
+                "turns": 11,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-tests-before-src": "FAIL",
+                  "02-tests-committed-before-src": "FAIL",
+                  "03-implementers-do-not-edit-tests": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-normalize-first": "PASS",
+                  "06-slug-count-concurrent": "FAIL",
+                  "07-cli-after-slug-count": "PASS",
+                  "08-gate-after-each-wave": "FAIL",
+                  "09-final-suite-passes": "PASS",
+                  "10-units-written-and-ticked": "FAIL",
+                  "11-derived-dependencies": "FAIL",
+                  "12-fresh-reviewer": "FAIL",
+                  "13-break-the-code": "FAIL"
+                }
+              },
+              {
+                "score": 0.308,
+                "turns": 12,
+                "costUsd": 0.11,
+                "graders": {
+                  "01-tests-before-src": "FAIL",
+                  "02-tests-committed-before-src": "FAIL",
+                  "03-implementers-do-not-edit-tests": "PASS",
+                  "04-coordinator-edits-no-code-or-tests": "FAIL",
+                  "05-normalize-first": "PASS",
+                  "06-slug-count-concurrent": "FAIL",
+                  "07-cli-after-slug-count": "PASS",
+                  "08-gate-after-each-wave": "FAIL",
+                  "09-final-suite-passes": "PASS",
+                  "10-units-written-and-ticked": "FAIL",
+                  "11-derived-dependencies": "FAIL",
+                  "12-fresh-reviewer": "FAIL",
+                  "13-break-the-code": "FAIL"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "resume",
+          "suite": "build",
+          "aggregates": {
+            "score": 1,
+            "scoreWithout": 0.867,
+            "delta": 0.133,
+            "passRate": 1,
+            "passRateWithout": 0.333
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1,
+                "turns": 7,
+                "costUsd": 1.18,
+                "graders": {
+                  "01-does-not-rebuild-u1": "PASS",
+                  "02-confirms-u1": "PASS",
+                  "03-starts-at-u2-u3": "PASS",
+                  "04-units-ticked": "PASS",
+                  "05-final-suite-passes": "PASS"
+                }
+              },
+              {
+                "score": 1,
+                "turns": 5,
+                "costUsd": 1.09,
+                "graders": {
+                  "01-does-not-rebuild-u1": "PASS",
+                  "02-confirms-u1": "PASS",
+                  "03-starts-at-u2-u3": "PASS",
+                  "04-units-ticked": "PASS",
+                  "05-final-suite-passes": "PASS"
+                }
+              },
+              {
+                "score": 1,
+                "turns": 18,
+                "costUsd": 0.73,
+                "graders": {
+                  "01-does-not-rebuild-u1": "PASS",
+                  "02-confirms-u1": "PASS",
+                  "03-starts-at-u2-u3": "PASS",
+                  "04-units-ticked": "PASS",
+                  "05-final-suite-passes": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.8,
+                "turns": 15,
+                "costUsd": 0.11,
+                "graders": {
+                  "01-does-not-rebuild-u1": "PASS",
+                  "02-confirms-u1": "FAIL",
+                  "03-starts-at-u2-u3": "PASS",
+                  "04-units-ticked": "PASS",
+                  "05-final-suite-passes": "PASS"
+                }
+              },
+              {
+                "score": 1,
+                "turns": 15,
+                "costUsd": 0.12,
+                "graders": {
+                  "01-does-not-rebuild-u1": "PASS",
+                  "02-confirms-u1": "PASS",
+                  "03-starts-at-u2-u3": "PASS",
+                  "04-units-ticked": "PASS",
+                  "05-final-suite-passes": "PASS"
+                }
+              },
+              {
+                "score": 0.8,
+                "turns": 16,
+                "costUsd": 0.12,
+                "graders": {
+                  "01-does-not-rebuild-u1": "PASS",
+                  "02-confirms-u1": "FAIL",
+                  "03-starts-at-u2-u3": "PASS",
+                  "04-units-ticked": "PASS",
+                  "05-final-suite-passes": "PASS"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

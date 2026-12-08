@@ -9,5 +9,12 @@
     "MD041": false,
     "MD060": false
   },
-  "ignores": ["node_modules/**", "evals/**/results/**"]
+  // Eval prompts and graders are inputs to the model, kept verbatim. Grader
+  // regexes read as links to the linter, so these files are not linted.
+  "ignores": [
+    "node_modules/**",
+    "evals/**/results/**",
+    "evals/**/graders/**",
+    "evals/**/prompt.md"
+  ]
 }

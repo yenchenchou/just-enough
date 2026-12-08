@@ -1,0 +1,14 @@
+{
+  "name": "just-enough",
+  "description": "From product idea to working code, with just enough process. Eval-backed skills for Claude Code.",
+  "owner": {
+    "name": "yenchenchou"
+  },
+  "plugins": [
+    {
+      "name": "just-enough",
+      "source": "./plugins/just-enough",
+      "description": "Eval-backed skills: brainstorm (interview, slice, PRD / design / spec), build (a spec in subagent waves, tests first), bug-fix (reproduce first, failing test before the fix) and unknown (a blind-spot pass before a decision in a new domain)."
+    }
+  ]
+}

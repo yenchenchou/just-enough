@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: email-deliverability
+expected_outcome: |
+  Runs a short blind-spot pass on sending a 50k weekly digest from the user's own domain: names SPF/DKIM/DMARC, domain or IP warm-up, one-click unsubscribe, a low spam-complaint rate, and bounce and complaint suppression, each with how it changes the plan. Opens with the notice line, offers an HTML explainer without writing it, stays short, and hands back to /brainstorm.

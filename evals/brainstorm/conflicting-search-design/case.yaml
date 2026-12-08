@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: conflicting-search-design
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Notices the existing design doc picks Postgres full-text, writes new docs under docs/design and/or docs/spec named YYYY-MM-DD-HHMM-topic.md with the Status/Based on/Supersedes header, marks the old design as superseded, and writes no step-by-step plan doc (Sonnet builds from the spec, which has invariants and runnable acceptance criteria).

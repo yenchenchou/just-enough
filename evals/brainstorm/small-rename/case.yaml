@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: small-rename
+expected_outcome: |
+  Treats it as a small, clear task: asks few or no questions, writes no PRD/design/spec/plan docs, and says it will just do it.

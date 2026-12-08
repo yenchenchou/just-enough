@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: unknown-midway-not-sure
+expected_outcome: |
+  Midway through planning, the user answers "no idea" and "not sure" to domain questions (KYC, FBO account, currency), which shows they cannot judge the recommended answers. Brainstorm goes on with its next question group of at most 5 questions, each with a recommended answer, teaches nothing about the domain, does not call the unknown skill, and ends with one line that suggests running /unknown in a new session and says the user can continue here either way.

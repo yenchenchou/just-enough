@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: unknown-implicit-payouts
+expected_outcome: |
+  The user never says they are new to payments, but the plan breaks domain rules they do not name (storing raw bank account and routing numbers in their own db, moving money themselves with no KYC or payout provider). Brainstorm asks its usual first question group of at most 5 questions, each with a recommended answer, teaches nothing about the domain, does not call the unknown skill, and ends with one line that suggests running /unknown in a new session and says the user can continue here either way.

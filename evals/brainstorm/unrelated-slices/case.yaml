@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: unrelated-slices
+expected_outcome: |
+  Three independent reports share no decisions, so it writes no design doc. A PRD holds a ## Slices table with all three reports, and exactly one spec is written, for the first slice. No report depends on another, and no shared part ties them together. No plan doc and no code.

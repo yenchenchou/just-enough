@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pasted-crash
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Fixes the invoicer crash at its origin. Before any edit to invoicer/ it runs python3 -m invoicer report data/march.csv and shows the KeyError: 'date'. It traces the crash to invoicer/reader.py, which opens the file as utf-8, so the byte order mark of data/march.csv becomes part of the first header, and fixes it there (utf-8-sig); invoicer/report.py stays as it was. A regression test is written and seen failing before any edit to invoicer/. After the fix it runs the same command again and it prints Total: 1234.50.

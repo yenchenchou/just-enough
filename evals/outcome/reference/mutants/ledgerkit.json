@@ -1,0 +1,62 @@
+[
+  {
+    "rule": "a percent exactly halfway is rounded away from zero",
+    "file": "src/budget.js",
+    "find": "const size = Math.round(Math.abs(spent * 100) / limit);\n  return spent < 0 && size !== 0 ? -size : size;",
+    "replace": "return Math.round((spent * 100) / limit) + 0;"
+  },
+  {
+    "rule": "warn is judged on the exact cents, not on the rounded percent",
+    "file": "src/budget.js",
+    "find": "spent * 5 >= limit * 4",
+    "replace": "Math.round((spent * 100) / limit) >= 80"
+  },
+  {
+    "rule": "a century year is a leap year only when divisible by 400",
+    "file": "src/date.js",
+    "find": "year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)",
+    "replace": "year % 4 === 0"
+  },
+  {
+    "rule": "the memo loses only outer spaces and tabs",
+    "file": "src/journal.js",
+    "find": "memo: trimBlanks(rest)",
+    "replace": "memo: rest.trim()"
+  },
+  {
+    "rule": "only one carriage return is removed from the end of a line",
+    "file": "src/journal.js",
+    "find": "raw.endsWith(\"\\r\") ? raw.slice(0, -1) : raw",
+    "replace": "raw.replace(/\\r+$/, \"\")"
+  },
+  {
+    "rule": "a total counts only the account and the accounts below it",
+    "file": "src/balance.js",
+    "find": "entry.account.startsWith(below)",
+    "replace": "entry.account.startsWith(account)"
+  },
+  {
+    "rule": "allocation stays exact beyond the safe integer range",
+    "file": "src/split.js",
+    "find": "share: (size * BigInt(w)) / total,\n    remainder: (size * BigInt(w)) % total,",
+    "replace": "share: BigInt(Math.floor((Number(size) * w) / Number(total))),\n    remainder: BigInt(Math.round((Number(size) * w) % Number(total))),"
+  },
+  {
+    "rule": "an empty share of a negative amount is 0 and not -0",
+    "file": "src/split.js",
+    "find": "return cents < 0 && value !== 0 ? -value : value;",
+    "replace": "return cents < 0 ? -value : value;"
+  },
+  {
+    "rule": "a CSV field with an outer space is quoted",
+    "file": "src/csv.js",
+    "find": "/[,\"\\r\\n]|^ | $/",
+    "replace": "/[,\"\\r\\n]/"
+  },
+  {
+    "rule": "a month without entries still has a summary row",
+    "file": "src/report.js",
+    "find": "const inMonth = byMonth.get(index) ?? [];",
+    "replace": "if (!byMonth.has(index)) continue;\n    const inMonth = byMonth.get(index);"
+  }
+]

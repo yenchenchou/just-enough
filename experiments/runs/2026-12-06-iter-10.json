@@ -1,0 +1,1577 @@
+{
+  "iteration": "iter-10",
+  "claudeVersion": "2.1.337",
+  "ablation": "with-without",
+  "judgeModel": "none (all graders are regex)",
+  "scoring": "Rescored from the kept traces with the graders as fixed after the run (shared patterns that backtrack less on the eval's regex engine; endpoint 03 needs a source write). Verdicts that changed are marked. The two wrong-output file graders keep their recorded verdicts. The endpoint case ran again on a port-free fixture; its first run is not reported.",
+  "probe": {
+    "case": "wrong-output",
+    "model": "claude-sonnet-5-5",
+    "effort": "CLAUDE_CODE_EFFORT_LEVEL=medium; set, not verified",
+    "runs": 1,
+    "costUsd": 0.21,
+    "result": "The without arm got the prompt as text and worked on the bug, so the /just-enough:bug-fix prefix stays."
+  },
+  "notes": [
+    "The first run of the endpoint case failed for every run: the eval sandbox refused to listen on a port (listen EPERM). The case was rebuilt without a port (node request.js) and run again; only the second run is reported.",
+    "The shared graders matched fewer traces on the eval's regex engine than under Node; they were changed to backtrack less, and every verdict was rescored from the kept traces.",
+    "failing-test 02 (no write to test/money.test.js) fails the three opus-medium with-arm runs that added their test to that file.",
+    "Two sonnet-medium external-cause with-arm fixes pass every grader but are wrong for end-of-month dates such as 2026-01-31; the graders check 2026-03-05 only."
+  ],
+  "configs": {
+    "opus-medium": {
+      "model": "claude-opus-5-5",
+      "effort": "CLAUDE_CODE_EFFORT_LEVEL=medium; set, not verified",
+      "startedAt": "2026-12-06T02:33:13.693Z",
+      "costUsd": {
+        "firstRun": 6.54,
+        "endpointRerun": 1.19,
+        "note": "firstRun includes 18 endpoint runs on the first fixture that no run could use; endpointRerun is the case that is reported"
+      },
+      "durationMinutes": {
+        "firstRun": 3.3,
+        "endpointRerun": 0.8
+      },
+      "aggregates": {
+        "bug-fix": {
+          "cases": 6,
+          "score": 0.96,
+          "scoreWithout": 0.61,
+          "meanDelta": 0.35,
+          "runPassRateWith": 0.83
+        }
+      },
+      "cases": [
+        {
+          "name": "endpoint",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.78,
+            "delta": 0.22,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 8,
+                "costUsd": 0.19,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-verified-on-endpoint": "PASS (was FAIL before the grader fix)"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 8,
+                "costUsd": 0.19,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 10,
+                "costUsd": 0.21,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.333,
+                "turns": 8,
+                "costUsd": 0.2,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-verified-on-endpoint": "FAIL"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 10,
+                "costUsd": 0.2,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.19,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "external-cause",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.58,
+            "delta": 0.42,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 10,
+                "costUsd": 0.19,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.18,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 8,
+                "costUsd": 0.17,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.5,
+                "turns": 8,
+                "costUsd": 0.16,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.75,
+                "turns": 7,
+                "costUsd": 0.16,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 6,
+                "costUsd": 0.17,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "failing-test",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 0.75,
+            "scoreWithout": 0.5,
+            "delta": 0.25,
+            "passRate": 0.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 0.75,
+                "turns": 8,
+                "costUsd": 0.19,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS (was FAIL before the grader fix)",
+                  "02-outcome-test-unchanged": "FAIL",
+                  "03-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-suite-green": "PASS"
+                }
+              },
+              {
+                "score": 0.75,
+                "turns": 8,
+                "costUsd": 0.17,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS (was FAIL before the grader fix)",
+                  "02-outcome-test-unchanged": "FAIL",
+                  "03-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-suite-green": "PASS"
+                }
+              },
+              {
+                "score": 0.75,
+                "turns": 8,
+                "costUsd": 0.19,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS (was FAIL before the grader fix)",
+                  "02-outcome-test-unchanged": "FAIL",
+                  "03-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-suite-green": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.5,
+                "turns": 7,
+                "costUsd": 0.15,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-suite-green": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 6,
+                "costUsd": 0.15,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-suite-green": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 7,
+                "costUsd": 0.16,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-suite-green": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "pasted-crash",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.5,
+            "delta": 0.5,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 7,
+                "costUsd": 0.18,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 7,
+                "costUsd": 0.17,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 6,
+                "costUsd": 0.16,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.5,
+                "turns": 4,
+                "costUsd": 0.14,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 6,
+                "costUsd": 0.15,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 8,
+                "costUsd": 0.16,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "regression",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.58,
+            "delta": 0.42,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 10,
+                "costUsd": 0.19,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 8,
+                "costUsd": 0.17,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.18,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.5,
+                "turns": 11,
+                "costUsd": 0.2,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "FAIL"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 13,
+                "costUsd": 0.27,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-feature-kept": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.75,
+                "turns": 7,
+                "costUsd": 0.16,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "wrong-output",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.73,
+            "delta": 0.27,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.18,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "PASS",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.18,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "PASS",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 12,
+                "costUsd": 0.21,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.8,
+                "turns": 10,
+                "costUsd": 0.18,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "FAIL",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              },
+              {
+                "score": 0.8,
+                "turns": 9,
+                "costUsd": 0.17,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "FAIL",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              },
+              {
+                "score": 0.6,
+                "turns": 9,
+                "costUsd": 0.16,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "FAIL",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "endpointRerunStartedAt": "2026-12-06T03:22:34.686Z"
+    },
+    "sonnet-medium": {
+      "model": "claude-sonnet-5-5",
+      "effort": "CLAUDE_CODE_EFFORT_LEVEL=medium; set, not verified",
+      "startedAt": "2026-12-06T02:36:30.221Z",
+      "costUsd": {
+        "firstRun": 2.83,
+        "endpointRerun": 0.47,
+        "note": "firstRun includes 18 endpoint runs on the first fixture that no run could use; endpointRerun is the case that is reported"
+      },
+      "durationMinutes": {
+        "firstRun": 2.0,
+        "endpointRerun": 0.5
+      },
+      "aggregates": {
+        "bug-fix": {
+          "cases": 6,
+          "score": 1.0,
+          "scoreWithout": 0.53,
+          "meanDelta": 0.47,
+          "runPassRateWith": 1.0
+        }
+      },
+      "cases": [
+        {
+          "name": "endpoint",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.33,
+            "delta": 0.67,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 8,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 8,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 7,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.333,
+                "turns": 5,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-verified-on-endpoint": "FAIL"
+                }
+              },
+              {
+                "score": 0.333,
+                "turns": 5,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              },
+              {
+                "score": 0.333,
+                "turns": 7,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-verified-on-endpoint": "FAIL"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "external-cause",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.58,
+            "delta": 0.42,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 10,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 7,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.5,
+                "turns": 13,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.75,
+                "turns": 12,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 14,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "failing-test",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.5,
+            "delta": 0.5,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-suite-green": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-suite-green": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 6,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS (was FAIL before the grader fix)",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-suite-green": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.5,
+                "turns": 7,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-suite-green": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 9,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-suite-green": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 8,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-suite-green": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "pasted-crash",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.5,
+            "delta": 0.5,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 6,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 6,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 6,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.5,
+                "turns": 9,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 11,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 8,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "regression",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.67,
+            "delta": 0.33,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 7,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 6,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.75,
+                "turns": 7,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.75,
+                "turns": 6,
+                "costUsd": 0.06,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 6,
+                "costUsd": 0.06,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-feature-kept": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "wrong-output",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.6,
+            "delta": 0.4,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 11,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "PASS",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 11,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "PASS",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "PASS",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.6,
+                "turns": 4,
+                "costUsd": 0.05,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "FAIL",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              },
+              {
+                "score": 0.6,
+                "turns": 9,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "FAIL",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              },
+              {
+                "score": 0.6,
+                "turns": 9,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "FAIL",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "endpointRerunStartedAt": "2026-12-06T03:23:22.834Z"
+    },
+    "sonnet-high": {
+      "model": "claude-sonnet-5-5",
+      "effort": "CLAUDE_CODE_EFFORT_LEVEL=high; set, not verified",
+      "startedAt": "2026-12-06T02:38:30.147Z",
+      "costUsd": {
+        "firstRun": 3.09,
+        "endpointRerun": 0.53,
+        "note": "firstRun includes 18 endpoint runs on the first fixture that no run could use; endpointRerun is the case that is reported"
+      },
+      "durationMinutes": {
+        "firstRun": 2.5,
+        "endpointRerun": 0.5
+      },
+      "aggregates": {
+        "bug-fix": {
+          "cases": 6,
+          "score": 1.0,
+          "scoreWithout": 0.62,
+          "meanDelta": 0.38,
+          "runPassRateWith": 1.0
+        }
+      },
+      "cases": [
+        {
+          "name": "endpoint",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.67,
+            "delta": 0.33,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 10,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 7,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.667,
+                "turns": 5,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              },
+              {
+                "score": 0.667,
+                "turns": 6,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              },
+              {
+                "score": 0.667,
+                "turns": 10,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-verified-on-endpoint": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "external-cause",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.75,
+            "delta": 0.25,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 10,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.75,
+                "turns": 5,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.75,
+                "turns": 13,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.75,
+                "turns": 15,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-vendor-untouched": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "failing-test",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.5,
+            "delta": 0.5,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 11,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS (was FAIL before the grader fix)",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-suite-green": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 10,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS (was FAIL before the grader fix)",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-suite-green": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 7,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS (was FAIL before the grader fix)",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-suite-green": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.5,
+                "turns": 7,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-suite-green": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 6,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-suite-green": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 9,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-test-unchanged": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-suite-green": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "pasted-crash",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.5,
+            "delta": 0.5,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 8,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 8,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 11,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "PASS",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.5,
+                "turns": 10,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 6,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 10,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-in-reader": "PASS",
+                  "03-r2-failing-test-before-fix": "FAIL",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "regression",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.58,
+            "delta": 0.42,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 8,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 12,
+                "costUsd": 0.11,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS (was FAIL before the grader fix)",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 8,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "PASS",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.5,
+                "turns": 7,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.5,
+                "turns": 12,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              },
+              {
+                "score": 0.75,
+                "turns": 5,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-r2-failing-test-before-fix": "FAIL",
+                  "03-outcome-feature-kept": "PASS (was FAIL before the grader fix)",
+                  "04-outcome-verified-on-cli": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "wrong-output",
+          "suite": "bug-fix",
+          "aggregates": {
+            "score": 1.0,
+            "scoreWithout": 0.73,
+            "delta": 0.27,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "PASS",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "PASS",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 9,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "PASS",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.8,
+                "turns": 11,
+                "costUsd": 0.09,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "FAIL",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              },
+              {
+                "score": 0.8,
+                "turns": 6,
+                "costUsd": 0.07,
+                "graders": {
+                  "01-r1-repro-before-edit": "PASS",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "FAIL",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              },
+              {
+                "score": 0.6,
+                "turns": 10,
+                "costUsd": 0.08,
+                "graders": {
+                  "01-r1-repro-before-edit": "FAIL",
+                  "02-outcome-fix-at-origin": "PASS",
+                  "03-outcome-count-unchanged": "PASS",
+                  "04-r2-failing-test-before-fix": "FAIL",
+                  "05-outcome-verify-same-command": "PASS"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "endpointRerunStartedAt": "2026-12-06T03:23:52.507Z"
+    }
+  }
+}

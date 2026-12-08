@@ -1,0 +1,41 @@
+# Local mirror of .github/workflows/lint.yml, so problems show up before a push.
+# CI is still what blocks a merge. Set up once with:
+#   brew install pre-commit   # or: pip install pre-commit
+#   pre-commit install
+# Run on everything: pre-commit run --all-files
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-json
+      - id: check-yaml
+      - id: check-merge-conflict
+      # Raw eval runs are 5–8 MB and belong in .gitignore'd results/.
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.24.2
+    hooks:
+      - id: markdownlint-cli2
+
+  # Pip-installed binary; the koalaman hook needs Docker running.
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+
+  - repo: local
+    hooks:
+      - id: repo-checks
+        name: repo checks (skills, manifests, eval cases)
+        entry: python3 scripts/check_repo.py
+        language: system
+        pass_filenames: false
+        files: ^(plugins/|evals/|\.claude-plugin/)
+      - id: plugin-validate
+        name: claude plugin validate
+        entry: bash -c "claude plugin validate --strict . && claude plugin validate --strict --profile directory plugins/just-enough"
+        language: system
+        pass_filenames: false
+        files: ^(plugins/|\.claude-plugin/|README\.md$)

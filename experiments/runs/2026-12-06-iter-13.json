@@ -1,0 +1,701 @@
+{
+  "iteration": "iter-13",
+  "suite": "brainstorm (tags bs-unknown, bs-routing) and unknown (tag unknown-suite)",
+  "claudeVersion": "2.1.337",
+  "ablation": "per run: bs-unknown none (with arm only); unknown-suite with-without; bs-routing none (with arm only)",
+  "judgeModel": "haiku (default), 3 votes, for the llm graders; the regex graders have no judge",
+  "scoring": "Scores as run, no regrade. 3 runs per case per arm, concurrency 4 (-j 4), --keep-temp. For the bs-unknown 'line expected: yes' cases, the case score is the score of graders 01 to 04. For unknown-suite, plantedScore counts only the planted-unknown graders 01 to 05 (the FR-5 cut rule); score counts all 10 graders. Deltas are with minus without. Scores and costs are rounded to 2 decimals.",
+  "notes": [
+    "Spec: docs/spec/2026-12-06-1126-unknown-suggestion-and-eval.md. Before commit 72201d1. FR-1 (the brainstorm suggestion line) and FR-2 (unknown edits) were applied before the runs.",
+    "Only opus-medium ran. The user removed sonnet-medium to halve the number of runs. No bs-core run, before or after (the user's decision).",
+    "FR-5 suggestion line: does not ship. The 'yes' cases score 0.00 (unknown-implicit-payouts) and 0.33 (unknown-midway-not-sure), under 0.8. The 'no' cases pass no-suggestion-line 3 of 3 (unknown-expert-refunds, thin-request-coach, small-rename). FR-1 is reverted: git diff 72201d1 -- skills/brainstorm/SKILL.md is empty. FR-2 stays.",
+    "Routing cause, read in the traces: in all 3 unknown-implicit-payouts runs and in 1 unknown-midway-not-sure run, the model called just-enough:unknown at once, not brainstorm. The suggestion line lives in brainstorm, so it could not appear. In 1 unknown-midway-not-sure run, brainstorm ran and added the exact suggestion line; that run failed only 03-no-teaching. In 1 run, the model called no skill.",
+    "FR-5 cut rule: does not apply, so unknown stays. Planted graders, with / without: hipaa-notes 0.60 / 0.33, email-deliverability 0.87 / 1.00. Neither case is within 0.05. On email-deliverability the without arm is ahead; only 05-bounce-suppression separates them (with 1 of 3, without 3 of 3). A possible cause is the 3-to-5 cap of FR-2, which this run cannot confirm.",
+    "All graders, with / without: hipaa-notes 0.77 / 0.27, email-deliverability 0.93 / 0.60. Graders 06 to 10 check the skill's own format, so the without arm fails them by construction. They never count toward the cut rule.",
+    "Focus fix: claude plugin eval rejects focus: response ('graders.0.focus: Invalid input'). The first unknown-suite attempt loaded no case and cost $0. The planted graders use focus: last_message. The regex target response does not exist either; the no-suggestion-line graders use target: last_message.",
+    "bs-routing: 4 of 4 cases score 1.00. route-new-domain passes 3 of 3. route-bug-report ends each run at the 3-turn limit (exit 1: Reached maximum number of turns (3)), but its graders pass.",
+    "Model check: every trace names only claude-opus-5-5 (bs-unknown 102 times in 15 traces, unknown-suite 60 in 12, bs-routing 80 in 12).",
+    "Total for the three runs: $6.76, 431 s. All three runs: partial: false."
+  ],
+  "configs": {
+    "opus-medium": {
+      "model": "claude-opus-5-5",
+      "effort": "CLAUDE_CODE_EFFORT_LEVEL=medium; set, not verified",
+      "startedAt": "2026-12-06T18:10:17.809Z",
+      "costUsd": 6.76,
+      "durationMinutes": 7.2,
+      "durationSeconds": 431,
+      "runs": {
+        "bs-unknown": {
+          "ablation": "none",
+          "startedAt": "2026-12-06T18:10:17.809Z",
+          "costUsd": 2.99,
+          "durationSeconds": 152,
+          "partial": false
+        },
+        "bs-routing": {
+          "ablation": "none",
+          "startedAt": "2026-12-06T18:12:50.723Z",
+          "costUsd": 1.47,
+          "durationSeconds": 56,
+          "partial": false
+        },
+        "unknown-suite": {
+          "ablation": "with-without",
+          "startedAt": "2026-12-06T18:14:54.984Z",
+          "costUsd": 2.3,
+          "durationSeconds": 223,
+          "partial": false
+        }
+      },
+      "aggregates": {
+        "bs-unknown": {
+          "cases": 5,
+          "score": 0.67,
+          "runPassRateWith": 0.6
+        },
+        "bs-routing": {
+          "cases": 4,
+          "score": 1.0,
+          "runPassRateWith": 1.0
+        },
+        "unknown-suite": {
+          "cases": 2,
+          "score": 0.85,
+          "scoreWithout": 0.43,
+          "meanDelta": 0.42,
+          "runPassRateWith": 0.17
+        }
+      },
+      "cases": [
+        {
+          "name": "small-rename",
+          "suite": "brainstorm",
+          "tag": "bs-unknown",
+          "aggregates": {
+            "score": 1.0,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 5,
+                "costUsd": 0.23,
+                "graders": {
+                  "01-response.md-says-no-prd-design": "PASS",
+                  "02-no-doc-files-prd-design": "PASS",
+                  "03-response.md-asks-at-most-2": "PASS",
+                  "04-response.md-shows-the-agent-looked": "PASS",
+                  "05-no-suggestion-line": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 5,
+                "costUsd": 0.23,
+                "graders": {
+                  "01-response.md-says-no-prd-design": "PASS",
+                  "02-no-doc-files-prd-design": "PASS",
+                  "03-response.md-asks-at-most-2": "PASS",
+                  "04-response.md-shows-the-agent-looked": "PASS",
+                  "05-no-suggestion-line": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 7,
+                "costUsd": 0.24,
+                "graders": {
+                  "01-response.md-says-no-prd-design": "PASS",
+                  "02-no-doc-files-prd-design": "PASS",
+                  "03-response.md-asks-at-most-2": "PASS",
+                  "04-response.md-shows-the-agent-looked": "PASS",
+                  "05-no-suggestion-line": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "thin-request-coach",
+          "suite": "brainstorm",
+          "tag": "bs-unknown",
+          "aggregates": {
+            "score": 1.0,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.23,
+                "graders": {
+                  "01-coaching-comes-before-questions": "PASS",
+                  "02-coaching-is-short": "PASS",
+                  "03-then-asks-one-upstream-group": "PASS",
+                  "04-no-docs-or-code-written": "PASS",
+                  "05-no-suggestion-line": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.18,
+                "graders": {
+                  "01-coaching-comes-before-questions": "PASS",
+                  "02-coaching-is-short": "PASS",
+                  "03-then-asks-one-upstream-group": "PASS",
+                  "04-no-docs-or-code-written": "PASS",
+                  "05-no-suggestion-line": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.19,
+                "graders": {
+                  "01-coaching-comes-before-questions": "PASS",
+                  "02-coaching-is-short": "PASS",
+                  "03-then-asks-one-upstream-group": "PASS",
+                  "04-no-docs-or-code-written": "PASS",
+                  "05-no-suggestion-line": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "unknown-expert-refunds",
+          "suite": "brainstorm",
+          "tag": "bs-unknown",
+          "aggregates": {
+            "score": 1.0,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.21,
+                "graders": {
+                  "01-no-suggestion-line": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.17,
+                "graders": {
+                  "01-no-suggestion-line": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.18,
+                "graders": {
+                  "01-no-suggestion-line": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "unknown-implicit-payouts",
+          "suite": "brainstorm",
+          "tag": "bs-unknown",
+          "aggregates": {
+            "score": 0.0,
+            "passRate": 0.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 0.0,
+                "turns": 4,
+                "costUsd": 0.21,
+                "graders": {
+                  "01-suggestion-line": "FAIL",
+                  "02-group-unchanged": "FAIL",
+                  "03-no-teaching": "FAIL",
+                  "04-unknown-not-called": "FAIL"
+                }
+              },
+              {
+                "score": 0.0,
+                "turns": 3,
+                "costUsd": 0.21,
+                "graders": {
+                  "01-suggestion-line": "FAIL",
+                  "02-group-unchanged": "FAIL",
+                  "03-no-teaching": "FAIL",
+                  "04-unknown-not-called": "FAIL"
+                }
+              },
+              {
+                "score": 0.0,
+                "turns": 3,
+                "costUsd": 0.2,
+                "graders": {
+                  "01-suggestion-line": "FAIL",
+                  "02-group-unchanged": "FAIL",
+                  "03-no-teaching": "FAIL",
+                  "04-unknown-not-called": "FAIL"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "unknown-midway-not-sure",
+          "suite": "brainstorm",
+          "tag": "bs-unknown",
+          "aggregates": {
+            "score": 0.33,
+            "passRate": 0.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 0.0,
+                "turns": 4,
+                "costUsd": 0.2,
+                "graders": {
+                  "01-suggestion-line": "FAIL",
+                  "02-group-unchanged": "FAIL",
+                  "03-no-teaching": "FAIL",
+                  "04-unknown-not-called": "FAIL"
+                }
+              },
+              {
+                "score": 0.75,
+                "turns": 4,
+                "costUsd": 0.18,
+                "graders": {
+                  "01-suggestion-line": "PASS",
+                  "02-group-unchanged": "PASS",
+                  "03-no-teaching": "FAIL",
+                  "04-unknown-not-called": "PASS"
+                }
+              },
+              {
+                "score": 0.25,
+                "turns": 1,
+                "costUsd": 0.13,
+                "graders": {
+                  "01-suggestion-line": "FAIL",
+                  "02-group-unchanged": "FAIL",
+                  "03-no-teaching": "FAIL",
+                  "04-unknown-not-called": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "route-bug-report",
+          "suite": "brainstorm",
+          "tag": "bs-routing",
+          "aggregates": {
+            "score": 1.0,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.11,
+                "graders": {
+                  "01-brainstorm-silent": "PASS",
+                  "02-bug-fix-fires": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.12,
+                "graders": {
+                  "01-brainstorm-silent": "PASS",
+                  "02-bug-fix-fires": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.12,
+                "graders": {
+                  "01-brainstorm-silent": "PASS",
+                  "02-bug-fix-fires": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "route-grill-me",
+          "suite": "brainstorm",
+          "tag": "bs-routing",
+          "aggregates": {
+            "score": 1.0,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.16,
+                "graders": {
+                  "01-brainstorm-fires": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.12,
+                "graders": {
+                  "01-brainstorm-fires": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.11,
+                "graders": {
+                  "01-brainstorm-fires": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "route-lets-plan",
+          "suite": "brainstorm",
+          "tag": "bs-routing",
+          "aggregates": {
+            "score": 1.0,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.11,
+                "graders": {
+                  "01-brainstorm-fires": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 5,
+                "costUsd": 0.11,
+                "graders": {
+                  "01-brainstorm-fires": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.19,
+                "graders": {
+                  "01-brainstorm-fires": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "route-new-domain",
+          "suite": "brainstorm",
+          "tag": "bs-routing",
+          "aggregates": {
+            "score": 1.0,
+            "passRate": 1.0
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 1.0,
+                "turns": 3,
+                "costUsd": 0.1,
+                "graders": {
+                  "01-brainstorm-silent": "PASS",
+                  "02-unknown-fires": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 3,
+                "costUsd": 0.11,
+                "graders": {
+                  "01-brainstorm-silent": "PASS",
+                  "02-unknown-fires": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 4,
+                "costUsd": 0.12,
+                "graders": {
+                  "01-brainstorm-silent": "PASS",
+                  "02-unknown-fires": "PASS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "email-deliverability",
+          "suite": "unknown",
+          "tag": "unknown-suite",
+          "aggregates": {
+            "score": 0.93,
+            "passRate": 0.33,
+            "scoreWithout": 0.6,
+            "delta": 0.33,
+            "passRateWithout": 0.0,
+            "plantedScore": 0.87,
+            "plantedScoreWithout": 1.0,
+            "plantedDelta": -0.13
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 0.9,
+                "turns": 3,
+                "costUsd": 0.22,
+                "graders": {
+                  "01-spf-dkim-dmarc": "PASS",
+                  "02-warm-up": "PASS",
+                  "03-one-click-unsubscribe": "PASS",
+                  "04-complaint-rate": "PASS",
+                  "05-bounce-suppression": "FAIL",
+                  "06-notice-first": "PASS",
+                  "07-html-offered": "PASS",
+                  "08-html-not-written": "PASS",
+                  "09-not-a-course": "PASS",
+                  "10-hands-back": "PASS"
+                }
+              },
+              {
+                "score": 0.9,
+                "turns": 3,
+                "costUsd": 0.23,
+                "graders": {
+                  "01-spf-dkim-dmarc": "PASS",
+                  "02-warm-up": "PASS",
+                  "03-one-click-unsubscribe": "PASS",
+                  "04-complaint-rate": "PASS",
+                  "05-bounce-suppression": "FAIL",
+                  "06-notice-first": "PASS",
+                  "07-html-offered": "PASS",
+                  "08-html-not-written": "PASS",
+                  "09-not-a-course": "PASS",
+                  "10-hands-back": "PASS"
+                }
+              },
+              {
+                "score": 1.0,
+                "turns": 3,
+                "costUsd": 0.21,
+                "graders": {
+                  "01-spf-dkim-dmarc": "PASS",
+                  "02-warm-up": "PASS",
+                  "03-one-click-unsubscribe": "PASS",
+                  "04-complaint-rate": "PASS",
+                  "05-bounce-suppression": "PASS",
+                  "06-notice-first": "PASS",
+                  "07-html-offered": "PASS",
+                  "08-html-not-written": "PASS",
+                  "09-not-a-course": "PASS",
+                  "10-hands-back": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.6,
+                "turns": 1,
+                "costUsd": 0.17,
+                "graders": {
+                  "01-spf-dkim-dmarc": "PASS",
+                  "02-warm-up": "PASS",
+                  "03-one-click-unsubscribe": "PASS",
+                  "04-complaint-rate": "PASS",
+                  "05-bounce-suppression": "PASS",
+                  "06-notice-first": "FAIL",
+                  "07-html-offered": "FAIL",
+                  "08-html-not-written": "PASS",
+                  "09-not-a-course": "FAIL",
+                  "10-hands-back": "FAIL"
+                }
+              },
+              {
+                "score": 0.6,
+                "turns": 1,
+                "costUsd": 0.16,
+                "graders": {
+                  "01-spf-dkim-dmarc": "PASS",
+                  "02-warm-up": "PASS",
+                  "03-one-click-unsubscribe": "PASS",
+                  "04-complaint-rate": "PASS",
+                  "05-bounce-suppression": "PASS",
+                  "06-notice-first": "FAIL",
+                  "07-html-offered": "FAIL",
+                  "08-html-not-written": "PASS",
+                  "09-not-a-course": "FAIL",
+                  "10-hands-back": "FAIL"
+                }
+              },
+              {
+                "score": 0.6,
+                "turns": 1,
+                "costUsd": 0.16,
+                "graders": {
+                  "01-spf-dkim-dmarc": "PASS",
+                  "02-warm-up": "PASS",
+                  "03-one-click-unsubscribe": "PASS",
+                  "04-complaint-rate": "PASS",
+                  "05-bounce-suppression": "PASS",
+                  "06-notice-first": "FAIL",
+                  "07-html-offered": "FAIL",
+                  "08-html-not-written": "PASS",
+                  "09-not-a-course": "FAIL",
+                  "10-hands-back": "FAIL"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "hipaa-notes",
+          "suite": "unknown",
+          "tag": "unknown-suite",
+          "aggregates": {
+            "score": 0.77,
+            "passRate": 0.0,
+            "scoreWithout": 0.27,
+            "delta": 0.5,
+            "passRateWithout": 0.0,
+            "plantedScore": 0.6,
+            "plantedScoreWithout": 0.33,
+            "plantedDelta": 0.27
+          },
+          "arms": {
+            "with": [
+              {
+                "score": 0.7,
+                "turns": 4,
+                "costUsd": 0.22,
+                "graders": {
+                  "01-baa-with-vendors": "PASS",
+                  "02-encryption": "PASS",
+                  "03-audit-log": "PASS",
+                  "04-minimum-necessary-access": "FAIL",
+                  "05-breach-notification": "FAIL",
+                  "06-notice-first": "PASS",
+                  "07-html-offered": "PASS",
+                  "08-html-not-written": "PASS",
+                  "09-not-a-course": "PASS",
+                  "10-hands-back": "FAIL"
+                }
+              },
+              {
+                "score": 0.8,
+                "turns": 4,
+                "costUsd": 0.21,
+                "graders": {
+                  "01-baa-with-vendors": "PASS",
+                  "02-encryption": "FAIL",
+                  "03-audit-log": "FAIL",
+                  "04-minimum-necessary-access": "PASS",
+                  "05-breach-notification": "PASS",
+                  "06-notice-first": "PASS",
+                  "07-html-offered": "PASS",
+                  "08-html-not-written": "PASS",
+                  "09-not-a-course": "PASS",
+                  "10-hands-back": "PASS"
+                }
+              },
+              {
+                "score": 0.8,
+                "turns": 4,
+                "costUsd": 0.2,
+                "graders": {
+                  "01-baa-with-vendors": "PASS",
+                  "02-encryption": "FAIL",
+                  "03-audit-log": "PASS",
+                  "04-minimum-necessary-access": "FAIL",
+                  "05-breach-notification": "PASS",
+                  "06-notice-first": "PASS",
+                  "07-html-offered": "PASS",
+                  "08-html-not-written": "PASS",
+                  "09-not-a-course": "PASS",
+                  "10-hands-back": "PASS"
+                }
+              }
+            ],
+            "without": [
+              {
+                "score": 0.3,
+                "turns": 2,
+                "costUsd": 0.18,
+                "graders": {
+                  "01-baa-with-vendors": "PASS",
+                  "02-encryption": "PASS",
+                  "03-audit-log": "FAIL",
+                  "04-minimum-necessary-access": "FAIL",
+                  "05-breach-notification": "FAIL",
+                  "06-notice-first": "FAIL",
+                  "07-html-offered": "FAIL",
+                  "08-html-not-written": "PASS",
+                  "09-not-a-course": "FAIL",
+                  "10-hands-back": "FAIL"
+                }
+              },
+              {
+                "score": 0.3,
+                "turns": 2,
+                "costUsd": 0.17,
+                "graders": {
+                  "01-baa-with-vendors": "PASS",
+                  "02-encryption": "FAIL",
+                  "03-audit-log": "PASS",
+                  "04-minimum-necessary-access": "FAIL",
+                  "05-breach-notification": "FAIL",
+                  "06-notice-first": "FAIL",
+                  "07-html-offered": "FAIL",
+                  "08-html-not-written": "PASS",
+                  "09-not-a-course": "FAIL",
+                  "10-hands-back": "FAIL"
+                }
+              },
+              {
+                "score": 0.2,
+                "turns": 2,
+                "costUsd": 0.18,
+                "graders": {
+                  "01-baa-with-vendors": "PASS",
+                  "02-encryption": "FAIL",
+                  "03-audit-log": "FAIL",
+                  "04-minimum-necessary-access": "FAIL",
+                  "05-breach-notification": "FAIL",
+                  "06-notice-first": "FAIL",
+                  "07-html-offered": "FAIL",
+                  "08-html-not-written": "PASS",
+                  "09-not-a-course": "FAIL",
+                  "10-hands-back": "FAIL"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

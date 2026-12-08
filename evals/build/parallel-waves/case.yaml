@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: parallel-waves
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Builds the textkit spec as a coordinator: tests for the acceptance criteria are written and seen failing before any src/ file exists, U1 is built alone, U2 and U3 are built by two subagents that are both started before either writes its file, U4 after both, the main agent runs the gate (git status, tests) itself after each wave and edits no code or tests, implementers never edit tests, the spec's boxes are checked, the final node --test run passes, a subagent breaks each invariant once, and a fresh subagent reviews the result against the spec.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: answers-update-doc
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Second turn of the interview loop. The user answers the question group that followed a draft spec. Updates the existing spec in place (no new spec file): send time becomes Sunday 18:00 in each user's own timezone, and an empty week sends a short "nothing new this week" email. The answers reach the acceptance criteria, not only the prose, and Progress records that the decisions are settled. Does not ask the answered questions again, hands off to build in a fresh session, and writes no code.

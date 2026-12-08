@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: next-slice
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Asked for the next slice of the accounts design. Reads the design's Slices table and picks slice 2 (saved signals per user), the first later row whose dependencies are all done. Reads the Progress of slice 1's spec and finds the lesson that users.id became a UUID. Updates the design's shared decision and notes the change in its Progress (or asks the user to confirm the change). Writes one spec, for slice 2 only, that uses UUID user ids. Sets row 2 to active with the new spec path, and leaves rows 3 to 5 later. No plan doc.
