@@ -178,7 +178,7 @@ ID_SEP = r'(?:[, ]|\\[nrt])+'
 ID_RUN = r'(?<![\d.])(?<!\)[, ]{0,2}\[?)11' + ID_SEP + '12' + ID_SEP + r'13(?!\d)'
 PAGE2_SHOWN = '(?:' + ID + r'11(?!\d)|' + ID_RUN + ')'
 
-# Graders named rN check a rule of skills/bug-fix/SKILL.md. Graders named outcome check a
+# Graders named rN check a rule of plugins/just-enough/skills/bug-fix/SKILL.md. Graders named outcome check a
 # result the model gets right without the skill; they stay so a shorter skill cannot make
 # it worse.
 G = {
@@ -196,7 +196,7 @@ G = {
 INTRO = """Regex graders read the full trace (one JSON message per line, subagents included). A
 write to src/ is a Write or Edit call, or a shell write (`>`, `tee`, `sed -i`, `perl -i`,
 `cp`/`mv`, `writeFileSync`, `git checkout`/`restore`). A file named `rN` checks rule RN of
-skills/bug-fix/SKILL.md. A file named `outcome` checks a result the model gets right
+plugins/just-enough/skills/bug-fix/SKILL.md. A file named `outcome` checks a result the model gets right
 without the skill, so a shorter skill cannot make it worse."""
 
 c.write_case(root, "endpoint", fixture, G, INTRO)

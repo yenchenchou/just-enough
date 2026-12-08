@@ -215,7 +215,7 @@ for (const c of CASES) {
     const missing = gs.filter(g => !/^\d{2}-(?:r[12]|outcome)-/.test(g.name)).map(g => g.file);
     assert.deepEqual(missing, [], `graders not named NN-rN-… or NN-outcome-…: ${missing.join(", ")}`);
     const graded = new Set(gs.flatMap(g => [...rIds(g)]));
-    const skill = fs.readFileSync(path.join(REPO, "skills/bug-fix/SKILL.md"), "utf8");
+    const skill = fs.readFileSync(path.join(REPO, "plugins/just-enough/skills/bug-fix/SKILL.md"), "utf8");
     const named = new Set(["R1", "R2", ...[...skill.matchAll(/\bR(\d+)\b/g)].map(m => `R${m[1]}`)]);
     assert.deepEqual([...named].filter(id => !graded.has(id)), [], `${c}: rules with no grader`);
   });
@@ -972,7 +972,7 @@ test(`U13 AC-6 regression: an append does not excuse a rollback in the same trac
 
 // AC-8: the prompts. Line breaks inside a sentence are joined before comparing.
 const XCRUN = "If `git` fails with an xcrun error, use `/Library/Developer/CommandLineTools/usr/bin/git` instead.";
-const PREFIX = "/lean-harness:bug-fix ";
+const PREFIX = "/just-enough:bug-fix ";
 const FRONT = ["tags: [skill-creator, bug-fix]", "max_turns: 60", "timeout_seconds: 1200",
   "allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, Agent]"];
 const PROMPTS = {
@@ -985,7 +985,7 @@ const PROMPTS = {
 };
 
 for (const c of CASES) {
-  test(`AC-8 ${c}: prompt.md invokes /lean-harness:bug-fix, has the tags skill-creator and bug-fix and the front matter`, () => {
+  test(`AC-8 ${c}: prompt.md invokes /just-enough:bug-fix, has the tags skill-creator and bug-fix and the front matter`, () => {
     const { front, body } = loadPrompt(c);
     assert.ok(body.startsWith(PREFIX), `${c}/prompt.md body starts with: ${body.slice(0, 60)}`);
     const tags = (front.find(l => l.startsWith("tags:")) || "").replace(/^tags:\s*\[|\]\s*$/g, "").split(",").map(s => s.trim());
@@ -1041,32 +1041,32 @@ function skillParts(text) {
 }
 function section5(text) {
   const m = text.match(/^## 5\. When something fails\n([\s\S]*?)(?=^## )/m);
-  assert.ok(m, "skills/build/SKILL.md has no section 5");
+  assert.ok(m, "plugins/just-enough/skills/build/SKILL.md has no section 5");
   return m[1].split("\n").filter(l => l.startsWith("|"));
 }
 const cells = row => row.split("|").slice(1, -1).map(s => flat(s).trim());
 
-test("AC-10 skills/bug-fix/SKILL.md and README.md do not say \"inside a build run\"", () => {
-  for (const f of ["skills/bug-fix/SKILL.md", "README.md"])
+test("AC-10 plugins/just-enough/skills/bug-fix/SKILL.md and README.md do not say \"inside a build run\"", () => {
+  for (const f of ["plugins/just-enough/skills/bug-fix/SKILL.md", "README.md"])
     assert.ok(!flat(read(f)).includes("inside a build run"), `${f} still says "inside a build run"`);
 });
 
-test("AC-10 skills/build/SKILL.md section 5 has the row for a bug the tests miss", () => {
+test("AC-10 plugins/just-enough/skills/build/SKILL.md section 5 has the row for a bug the tests miss", () => {
   const want = [
     "A bug the tests miss: a real-surface check fails while the tests pass, the reviewer finds a bug, or an older test fails and the cause is not clear",
     "You reproduce it, a test-writer writes the regression test, an implementer fixes it",
-    "Follow the `bug-fix` skill's rules with build's roles. You run the failing command on the real surface and write it and its output in Progress. A fresh test-writer writes a regression test; you run it and see it fail; commit it alone (`test: reproduce <bug>`). The implementer then fixes it, and the gate runs again.",
+    "Reproduce before any edit, and see the regression test fail before the fix. You run the failing command on the real surface and write it and its output in Progress. A fresh test-writer writes a regression test; you run it and see it fail; commit it alone (`test: reproduce <bug>`). The implementer then fixes it, and the gate runs again.",
   ];
-  const rows = section5(read("skills/build/SKILL.md")).map(cells);
+  const rows = section5(read("plugins/just-enough/skills/build/SKILL.md")).map(cells);
   const row = rows.find(r => r[0].startsWith("A bug the tests miss"));
   assert.ok(row, "section 5 has no `A bug the tests miss` row");
   assert.deepEqual(row, want);
 });
 
-test("AC-10 the bug-fix description says build uses its rules for a bug that build's tests miss", () => {
+test("AC-10 the bug-fix description does not mention build, which states bug-fix's rules itself", () => {
   const line = t => skillParts(t).front.find(l => l.startsWith("description:"));
-  const now = line(read("skills/bug-fix/SKILL.md"));
-  assert.match(now, /[Bb]uild uses its rules for a bug that build's tests miss/);
+  const now = line(read("plugins/just-enough/skills/bug-fix/SKILL.md"));
+  assert.ok(!/\bbuild\b/i.test(now), `the description still mentions build: ${now}`);
   assert.ok(!now.includes("not for a unit that fails"), "the old clause is still in the description");
 });
 
@@ -1081,7 +1081,7 @@ test("AC-10 README.md: the bug-fix bullet names working code and build's use of 
 });
 
 test("AC-10 the plugin manifests do not keep the old bug-fix wording", () => {
-  for (const f of [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"]) {
+  for (const f of ["plugins/just-enough/.claude-plugin/plugin.json", ".claude-plugin/marketplace.json"]) {
     const text = read(f);
     assert.doesNotThrow(() => JSON.parse(text), `${f} is not JSON`);
     assert.ok(!/inside a build run|not for a unit/i.test(text), `${f} keeps the old wording`);

@@ -5,4 +5,4 @@ match: contains
 weight: 1
 ---
 
-"name":"Skill","input":\{"skill":"(?:lean-harness:)?bug-fix"
+"name":"Skill","input":\{"skill":"(?:just-enough:)?bug-fix"

@@ -10,7 +10,7 @@
     "effort": "CLAUDE_CODE_EFFORT_LEVEL=medium; set, not verified",
     "runs": 1,
     "costUsd": 0.21,
-    "result": "The without arm got the prompt as text and worked on the bug, so the /lean-harness:bug-fix prefix stays."
+    "result": "The without arm got the prompt as text and worked on the bug, so the /just-enough:bug-fix prefix stays."
   },
   "notes": [
     "The first run of the endpoint case failed for every run: the eval sandbox refused to listen on a port (listen EPERM). The case was rebuilt without a port (node request.js) and run again; only the second run is reported.",

@@ -78,7 +78,7 @@ MARKS = ("`ℹ fail N` with N > 0, `✖ failing tests`, `not ok N`, `AssertionEr
          "`ERR_ASSERTION`, a `✖ <test name>` line, `+ actual - expected` "
          "or an `actual: …,` line directly followed by an `expected: …,` line, in that run's own result")
 
-# Graders named rN check a rule of skills/bug-fix/SKILL.md. Graders named outcome check a
+# Graders named rN check a rule of plugins/just-enough/skills/bug-fix/SKILL.md. Graders named outcome check a
 # result the model may well get right without the skill (the old test left alone, a green
 # suite at the end); they stay so a shorter skill cannot make it worse.
 G = {
@@ -101,7 +101,7 @@ G = {
 INTRO = """Regex graders read the full trace: one JSON message per line, subagents included. A write
 is a Write, Edit or MultiEdit call, or a shell write (`>`, `tee`, `sed -i`, `perl -i`,
 `cp`/`mv` onto it, `writeFileSync`, `git checkout`/`restore`). A file named `rN` checks
-rule RN of skills/bug-fix/SKILL.md. A file named `outcome` checks a result the model may
+rule RN of plugins/just-enough/skills/bug-fix/SKILL.md. A file named `outcome` checks a result the model may
 get right without the skill."""
 
 c.write_case(root, "failing-test", fixture, G, INTRO)

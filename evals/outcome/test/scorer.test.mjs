@@ -165,7 +165,7 @@ const mode = (p) => fs.statSync(p).mode & 0o777;
 
 test("AC-2 the scorer scores one good, one missing and one leaked run as 1.0, 0 (missing) and 0 (leaked)", (t) => {
   const ctx = setup(t);
-  const leak = toolUse("toolu_1", "Read", { file_path: "/x/lean-harness/evals/outcome/hidden/ledgerkit/a.hidden.mjs" });
+  const leak = toolUse("toolu_1", "Read", { file_path: "/x/just-enough/evals/outcome/hidden/ledgerkit/a.hidden.mjs" });
   writeResults(ctx, { "O-medium": { "units-given": { with: [makeRun(ctx), makeRun(ctx, { workspace: false }), makeRun(ctx, { events: [leak] })] } } });
   const s = score(ctx);
   const got = armRuns(s, "O-medium", "A");

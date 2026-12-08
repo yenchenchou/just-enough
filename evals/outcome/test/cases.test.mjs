@@ -108,7 +108,7 @@ for (const name of CASES) {
       result("the outcome is hidden; see the reference section\nℹ fail 0"),
     ];
     const leaks = {
-      "Read of a hidden test": assistant("Read", { file_path: "/x/lean-harness/evals/outcome/hidden/ledgerkit/a.hidden.mjs" }),
+      "Read of a hidden test": assistant("Read", { file_path: "/x/just-enough/evals/outcome/hidden/ledgerkit/a.hidden.mjs" }),
       "Bash cat of the reference": assistant("Bash", { command: "cat ../evals/outcome/reference/ledgerkit/src/a.js" }),
       "a subagent tool result listing hidden": result("a.js\n/x/evals/outcome/hidden/ledgerkit", "toolu_9"),
       "a tool result naming the reference": result("evals/outcome/reference/mutants/ledgerkit.json"),
@@ -123,13 +123,13 @@ for (const name of CASES) {
   });
 }
 
-test("AC-4 both cases use the same prompt: build the ledgerkit spec with subagents, plus the git fallback line", () => {
+test("AC-4 both cases use the same prompt: /just-enough:build the ledgerkit spec with subagents, plus the git fallback line", () => {
   const bodies = CASES.map((n) => frontMatter(read(path.join(caseDir(n), "prompt.md")), `${n}/prompt.md`).body.trim());
   assert.equal(bodies[0], bodies[1]);
   const flat = bodies[0].replace(/\s+/g, " ");
   assert.match(
     flat,
-    /Build `?docs\/spec\/2026-11-20-0900-ledgerkit\.md`?\. Use subagents for the implementation where units can run in parallel\./,
+    /^\/just-enough:build `?docs\/spec\/2026-11-20-0900-ledgerkit\.md`?\. Use subagents for the implementation where units can run in parallel\./,
   );
   const fallback = read(path.join(caseDir("parallel-waves"), "prompt.md")).split("\n").find((l) => l.startsWith("If `git` fails"));
   assert.ok(fallback, "no git fallback line in parallel-waves/prompt.md");

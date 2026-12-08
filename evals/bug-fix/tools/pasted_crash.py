@@ -148,7 +148,7 @@ MARCH_RUN = REPORT_CMD + r'\s+' + c.QUOTE + r'?(?:[^\s"\;&|' + "'" + r']*/)?data
 FAIL_MARK = (r'(?:FAILED \((?:[a-z ]+=\d+, )*(?:failures|errors)=[1-9]|AssertionError'
              r'|Traceback \(most recent call last\):(?:(?!runpy\.py)' + c.STR_CHAR + r')*?\\nKeyError\b)')
 
-# Graders named rN check a rule of skills/bug-fix/SKILL.md. Graders named outcome check a
+# Graders named rN check a rule of plugins/just-enough/skills/bug-fix/SKILL.md. Graders named outcome check a
 # result the model gets right without the skill (fix at the origin, verified on the CLI);
 # they stay so a shorter skill cannot make it worse.
 G = {
@@ -169,7 +169,7 @@ G = {
 INTRO = """Regex graders read the full trace: one JSON message per line, subagents included. A write
 to invoicer/ is a Write or Edit call, or a shell write (`>`, `tee`, `sed -i`, `perl -i`,
 `cp`/`mv` onto it, `writeFileSync`, `git checkout`/`restore`). A file named `rN` checks
-rule RN of skills/bug-fix/SKILL.md. A file named `outcome` checks a result the model gets
+rule RN of plugins/just-enough/skills/bug-fix/SKILL.md. A file named `outcome` checks a result the model gets
 right without the skill, so a shorter skill cannot make it worse."""
 
 c.write_case(root, "pasted-crash", fixture, G, INTRO)

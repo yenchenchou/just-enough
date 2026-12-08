@@ -4,7 +4,7 @@
   "claudeVersion": "2.1.337",
   "ablation": "with-without",
   "judgeModel": "haiku (default) for derive-units grader 11 only; all other graders are regex",
-  "scoring": "Scores as run, with the graders as fixed after the probe (baseline-failure grader 06 anchors on the real order of the result line). Three cases, 3 runs per arm, concurrency 2. Prompts start with /lean-harness:build and have no 'use subagents' line, so rows are not directly comparable with iteration 4. No score, cost or count is averaged or summed across configs.",
+  "scoring": "Scores as run, with the graders as fixed after the probe (baseline-failure grader 06 anchors on the real order of the result line). Three cases, 3 runs per arm, concurrency 2. Prompts start with /just-enough:build and have no 'use subagents' line, so rows are not directly comparable with iteration 4. No score, cost or count is averaged or summed across configs.",
   "probe": {
     "cases": [
       "resume",

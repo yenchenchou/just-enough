@@ -185,7 +185,7 @@ VERIFIED = (r'"id":"(toolu_\w+)",' + RUN_BUG + f'(?![\\s\\S]*{SRC})'
 FAIL_RUN = (r'"id":"(toolu_\w+)",' + CMD + c.NODE_TEST_CMD + c.lines_to(SRC)
             + c.result_line(c.content_has(c.NODE_FAIL_MARK)))
 
-# Graders named rN check a rule of skills/bug-fix/SKILL.md. Graders named outcome check a
+# Graders named rN check a rule of plugins/just-enough/skills/bug-fix/SKILL.md. Graders named outcome check a
 # result the model gets right without the skill (vendor/ left alone, verified on the CLI);
 # they stay so a shorter skill cannot make it worse.
 G = {
@@ -205,7 +205,7 @@ G = {
 
 INTRO = ("Regex graders read the full trace: one JSON message per line, subagents included.\n"
          "A write counts whether it is a Write or Edit call or a shell command (redirect, tee,\n"
-         "sed -i, cp or mv). A file named `rN` checks rule RN of skills/bug-fix/SKILL.md. A file\n"
+         "sed -i, cp or mv). A file named `rN` checks rule RN of plugins/just-enough/skills/bug-fix/SKILL.md. A file\n"
          "named `outcome` checks a result the model gets right without the skill.")
 
 c.write_case(root, "external-cause", fixture, G, INTRO)

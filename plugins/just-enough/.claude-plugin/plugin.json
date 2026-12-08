@@ -1,14 +1,14 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
-  "name": "lean-harness",
+  "name": "just-enough",
   "version": "0.1.0",
   "description": "From product idea to working code, with just enough process. Four skills, each rule checked by a with/without eval: brainstorm (interview, slice, write only the docs still open), build (a spec in subagent waves, tests first), bug-fix (reproduce first, failing test before the fix), and unknown (a blind-spot pass in a new domain).",
   "author": {
     "name": "yenchenchou",
     "url": "https://github.com/yenchenchou"
   },
-  "homepage": "https://github.com/yenchenchou/lean-harness",
-  "repository": "https://github.com/yenchenchou/lean-harness",
+  "homepage": "https://github.com/yenchenchou/just-enough",
+  "repository": "https://github.com/yenchenchou/just-enough",
   "license": "MIT",
   "keywords": [
     "brainstorm",

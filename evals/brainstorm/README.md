@@ -38,7 +38,7 @@ claude plugin eval . -j 4 --trust-plugin --allow-tools Read Glob Grep Skill \
 
 ## Coverage of SKILL.md
 
-Each row is a rule of `skills/brainstorm/SKILL.md` and the graders that check it.
+Each row is a rule of `plugins/just-enough/skills/brainstorm/SKILL.md` and the graders that check it.
 A rule with no grader is listed on purpose, with the reason.
 
 | SKILL.md rule | Graders |
@@ -69,5 +69,5 @@ A rule with no grader is listed on purpose, with the reason.
 | 6. Model size | `large-goal-slices/08` |
 | 6. Hand off to `build` in a fresh session | `spec-for-build/09` only, on purpose: users are expected to know it |
 | 8. Starting the next slice | `next-slice/01–06` |
-| `disable-model-invocation`: runs only when called | none: every case starts with `/lean-harness:brainstorm` |
+| `disable-model-invocation`: runs only when called | none: every case starts with `/just-enough:brainstorm` |
 | No code from a docs request | `*/no-code` graders |

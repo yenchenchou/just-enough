@@ -32,10 +32,10 @@ repos:
         entry: python3 scripts/check_repo.py
         language: system
         pass_filenames: false
-        files: ^(skills/|evals/|\.claude-plugin/)
+        files: ^(plugins/|evals/|\.claude-plugin/)
       - id: plugin-validate
         name: claude plugin validate
-        entry: claude plugin validate --strict --profile directory .
+        entry: bash -c "claude plugin validate --strict . && claude plugin validate --strict --profile directory plugins/just-enough"
         language: system
         pass_filenames: false
-        files: ^(skills/|\.claude-plugin/|README\.md$)
+        files: ^(plugins/|\.claude-plugin/|README\.md$)

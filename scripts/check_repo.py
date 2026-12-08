@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Repo checks that `claude plugin validate` does not make.
 
-- Every folder under skills/ holds a SKILL.md whose frontmatter `name` matches
-  the folder and whose `description` is not empty.
+- Every folder under plugins/just-enough/skills/ holds a SKILL.md whose
+  frontmatter `name` matches the folder and whose `description` is not empty.
 - marketplace.json lists the plugin under the same name plugin.json gives it.
 - Every eval case (a case.yaml under evals/) is named after its folder, has a
   prompt.md and at least one grader, and its scaffold_script exists.
@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+PLUGIN = ROOT / "plugins" / "just-enough"
 problems: list[str] = []
 
 
@@ -44,7 +45,7 @@ def yaml_top_level(path: Path) -> dict[str, str]:
 
 
 def check_skills() -> None:
-    skills = ROOT / "skills"
+    skills = PLUGIN / "skills"
     for folder in sorted(p for p in skills.iterdir() if p.is_dir()):
         rel = folder.relative_to(ROOT)
         skill_md = folder / "SKILL.md"
@@ -64,7 +65,7 @@ def check_skills() -> None:
 
 
 def check_manifests() -> None:
-    plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
+    plugin = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text())
     market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
     names = [p.get("name") for p in market.get("plugins", [])]
     if plugin.get("name") not in names:

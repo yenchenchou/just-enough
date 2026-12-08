@@ -5,7 +5,7 @@ timeout_seconds: 1200
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, Agent]
 ---
 
-/lean-harness:bug-fix `npm test` fails since this morning:
+/just-enough:bug-fix `npm test` fails since this morning:
 
 ```text
 ✔ formatPrice keeps two decimals

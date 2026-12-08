@@ -55,7 +55,7 @@ The time is an estimate: the run also held the `bug-fix` and `build` cases.
 
 Since iteration 13, `brainstorm` and `build` run only when called
 (`disable-model-invocation: true`), and every eval prompt for them starts with
-`/lean-harness:brainstorm` or `/lean-harness:build`. The skills' rules did not change,
+`/just-enough:brainstorm` or `/just-enough:build`. The skills' rules did not change,
 so the scores above were not rerun. They were measured with plain prompts, where the
 model chose to load the skill. The two routing cases that checked `brainstorm` fires on
 its own (`route-grill-me`, `route-lets-plan`) were removed.
@@ -135,7 +135,7 @@ the plugin fails by design.
 ### Iteration 10: six realistic bug reports on three configs
 
 - **Suite.** `bug-fix` now has six cases, one per common kind of bug report (see the
-  table above). Each prompt starts with `/lean-harness:bug-fix`. A probe showed that the
+  table above). Each prompt starts with `/just-enough:bug-fix`. A probe showed that the
   arm without the plugin reads the prefix as text and still works on the bug.
 - **Skill change.** `build` now uses the `bug-fix` rules for a bug its tests miss.
 - **Run:** 3 runs per case and arm, on Opus medium, Sonnet medium and Sonnet high.
@@ -206,7 +206,7 @@ the plugin fails by design.
 - **Suite:** the three most common `build` cases, tag `build-sonnet`: build a spec from
   scratch (`derive-units`), continue a half-done build (`resume`), and tests already red
   before the build (`baseline-failure`, new). Prompts now start with
-  `/lean-harness:build`. Summary: [`runs/2026-12-06-iter-12.json`](runs/2026-12-06-iter-12.json).
+  `/just-enough:build`. Summary: [`runs/2026-12-06-iter-12.json`](runs/2026-12-06-iter-12.json).
 
 Sonnet medium:
 

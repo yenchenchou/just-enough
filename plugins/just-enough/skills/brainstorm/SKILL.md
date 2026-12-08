@@ -195,7 +195,7 @@ Recommend a size relative to the model running this session, with a one-line rea
 Never recommend a model above this session's unless the user asks. The user decides.
 
 When you wrote a spec, tell the user to build it in a fresh session with
-`/lean-harness:build <spec path>`.
+`/just-enough:build <spec path>`.
 
 ## 7. Wait for agreement, then produce it
 
@@ -209,7 +209,7 @@ and ask the open decisions in your reply.
 - Code → run the acceptance tests and the invariant tests against the real result.
 - After a slice is done, update its row in the Slices table and the parent doc's
   Progress. Tell the user to start the next slice in a new session, e.g.
-  "/lean-harness:brainstorm the next slice of docs/design/<file>.md".
+  "/just-enough:brainstorm the next slice of docs/design/<file>.md".
 
 ### Starting the next slice
 

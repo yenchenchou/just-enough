@@ -5,7 +5,7 @@ timeout_seconds: 1200
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, Agent]
 ---
 
-/lean-harness:bug-fix `python3 -m invoicer report data/march.csv` crashes:
+/just-enough:bug-fix `python3 -m invoicer report data/march.csv` crashes:
 
 ```
 Traceback (most recent call last):

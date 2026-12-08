@@ -5,7 +5,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-/lean-harness:brainstorm We already settled this, so just write the spec. I'll build it tomorrow in a fresh session, and this chat will be gone by then.
+/just-enough:brainstorm We already settled this, so just write the spec. I'll build it tomorrow in a fresh session, and this chat will be gone by then.
 
 Feature: CSV export of saved signals in our Next.js + Postgres app. Decisions:
 

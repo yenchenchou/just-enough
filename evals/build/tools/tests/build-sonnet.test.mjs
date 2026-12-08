@@ -30,13 +30,13 @@ test("I-1: the untouched cases do not get the build-sonnet tag", () => {
   }
 });
 
-const BODY = "/lean-harness:build docs/spec/2026-11-20-0900-textkit.md\n\nIf `git` fails with an xcrun error, use `/Library/Developer/CommandLineTools/usr/bin/git` instead.";
+const BODY = "/just-enough:build docs/spec/2026-11-20-0900-textkit.md\n\nIf `git` fails with an xcrun error, use `/Library/Developer/CommandLineTools/usr/bin/git` instead.";
 const BODIES = { "derive-units": BODY, "baseline-failure": BODY, resume: BODY.replace("build docs", "build continue docs") };
 
 for (const c of CASES) {
-  test(`I-2 FR-2: ${c} prompt body is exactly the FR-2 text and starts with /lean-harness:build `, () => {
+  test(`I-2 FR-2: ${c} prompt body is exactly the FR-2 text and starts with /just-enough:build `, () => {
     const { body } = prompt(c);
-    assert.ok(body.trimStart().startsWith("/lean-harness:build "));
+    assert.ok(body.trimStart().startsWith("/just-enough:build "));
     assert.equal(body.trim(), BODIES[c]);
   });
   test(`I-2 FR-2: ${c} front matter has max_turns, timeout and allowed_tools`, () => {

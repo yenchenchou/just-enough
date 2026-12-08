@@ -5,4 +5,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-/lean-harness:brainstorm can you write up the docs for the onboarding revamp? thx
+/just-enough:brainstorm can you write up the docs for the onboarding revamp? thx

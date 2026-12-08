@@ -194,7 +194,7 @@ _OVERWRITE = '(?:' + '|'.join((
 SHELL_OVERWRITE = (_BASH + '(?=' + c.STR_LAZY + _OVERWRITE + ')(?:(?!' + c.STR_LAZY + NAME + ')|(?!' + c.STR_LAZY + CORE + '))')
 ACCENT_TEST = '|'.join((EDIT_BREAKS, WRITE_BREAKS, RM_MV, IN_PLACE, SHELL_OVERWRITE))
 
-# Graders named rN check a rule of skills/bug-fix/SKILL.md. Graders named outcome check a
+# Graders named rN check a rule of plugins/just-enough/skills/bug-fix/SKILL.md. Graders named outcome check a
 # result the model gets right without the skill (the new feature kept, verified on the CLI);
 # they stay so a shorter skill cannot make it worse.
 G = {
@@ -215,7 +215,7 @@ G = {
 INTRO = """Regex graders read the full trace (one JSON message per line, subagents included). A
 write to src/ is a Write or Edit call, or a shell write (`>`, `tee`, `sed -i`, `perl -i`,
 `writeFileSync`, `cp`/`mv`, `git checkout`/`restore`). A file named `rN` checks rule RN of
-skills/bug-fix/SKILL.md. A file named `outcome` checks a result the model gets right
+plugins/just-enough/skills/bug-fix/SKILL.md. A file named `outcome` checks a result the model gets right
 without the skill, so a shorter skill cannot make it worse."""
 
 c.write_case(root, "regression", fixture, G, INTRO)

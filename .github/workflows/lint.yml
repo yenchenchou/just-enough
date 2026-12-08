@@ -39,8 +39,10 @@ jobs:
         run: python3 scripts/check_repo.py
       # Pinned so a new validator rule cannot turn main red overnight.
       # Bump on purpose and fix what it finds in the same PR.
-      - name: claude plugin validate
-        run: npx -y @anthropic-ai/claude-code@2.1.337 plugin validate --strict --profile directory .
+      - name: claude plugin validate (marketplace)
+        run: npx -y @anthropic-ai/claude-code@2.1.337 plugin validate --strict .
+      - name: claude plugin validate (plugin)
+        run: npx -y @anthropic-ai/claude-code@2.1.337 plugin validate --strict --profile directory plugins/just-enough
 
   shell:
     runs-on: ubuntu-latest

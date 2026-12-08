@@ -5,4 +5,4 @@ match: not_contains
 weight: 1
 ---
 
-/(?:lean-harness:)?unknown
+/(?:just-enough:)?unknown

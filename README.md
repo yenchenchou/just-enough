@@ -1,4 +1,4 @@
-# Lean Harness
+# Just Enough
 
 **From product idea to working code, with just enough process. Every rule earns its place in an eval.**
 
@@ -14,7 +14,8 @@ if a with/without eval shows the model needs it.
 
 Four skills. `brainstorm` and `build` run only when you call them, so only about
 0.8 KB of descriptions is loaded up front. Install it as is, or use
-it as the start of your own harness.
+it as the start of your own harness. It builds on ideas from other harnesses and
+talks; see [Credits and inspiration](#credits-and-inspiration).
 
 ## Why it exists
 
@@ -40,14 +41,14 @@ high) effort, not only on the largest model at its highest setting.
 ## Install
 
 ```text
-/plugin install lean-harness --marketplace yenchenchou/lean-harness
+/plugin install just-enough --marketplace yenchenchou/just-enough
 ```
 
 On Claude Code older than 2.1.275, use two steps:
 
 ```text
-/plugin marketplace add yenchenchou/lean-harness
-/plugin install lean-harness@lean-harness
+/plugin marketplace add yenchenchou/just-enough
+/plugin install just-enough@just-enough
 ```
 
 If you also keep your own copies of these skills in `~/.claude/skills/`, remove them
@@ -57,26 +58,26 @@ after you install the plugin. Two copies with the same description compete for t
 
 One feature, from idea to code:
 
-1. **New to the domain?** Run `/lean-harness:unknown I'm new to payments, help me plan refunds`.
+1. **New to the domain?** Run `/just-enough:unknown I'm new to payments, help me plan refunds`.
  It names the few unknowns that would change the plan and hands off.
-2. **Shape the work.** Run `/lean-harness:brainstorm refunds`. It interviews you,
+2. **Shape the work.** Run `/just-enough:brainstorm refunds`. It interviews you,
  cuts the goal into slices, and writes only the docs that are still open, for
  example `docs/spec/YYYY-MM-DD-HHMM-refunds.md`. A small task gets no docs.
-3. **Build it in a new session.** Run `/lean-harness:build docs/spec/…-refunds.md`.
+3. **Build it in a new session.** Run `/just-enough:build docs/spec/…-refunds.md`.
  The spec is the handoff, so the planning chat can be gone. If the session ends
  early, run the same command again: it resumes from the spec's `## Progress`.
 4. **Next slice.** Go back to `brainstorm` for the next slice, again in a new session.
 
-For a bug in working code, run `/lean-harness:bug-fix <description>`.
+For a bug in working code, run `/just-enough:bug-fix <description>`.
 
 ## Skills
 
 | Skill                                      | What it does                                                                                                                                                                                                                                                                                | When it runs                                                                                                                                  |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`brainstorm`](skills/brainstorm/SKILL.md) | Interviews you, challenges the premise, right-sizes the goal into slices, decides which docs (PRD → design → spec) are worth writing, then writes them. No plan layer.                                                                                                                      | Only when you call it: `/lean-harness:brainstorm <goal>`                                                                                      |
-| [`build`](skills/build/SKILL.md)           | Builds a spec in a fresh session. Derives units from the spec (one line each: name, files, dependencies, check), coordinates subagents in waves, has tests written first, runs a gate after each wave, triages failures, and keeps `## Progress` in the spec so a later session can resume. | Only when you call it: `/lean-harness:build <spec path>`                                                                                      |
-| [`bug-fix`](skills/bug-fix/SKILL.md)       | Reproduces the bug on the real surface before any edit, and shows a regression test failing before the fix. `build` uses its rules for a bug that its tests miss.                                                                                                                           | When you call it, or on its own for "fix this bug", "X prints the wrong value", "this test fails", or a pasted error with a request to fix it |
-| [`unknown`](skills/unknown/SKILL.md)       | A blind-spot pass before you decide something in a domain new to you. Names the few terms and decisions you didn't know to ask about, shows what a good result looks like, offers contrasting directions, then hands off.                                                                   | When you call it, or on its own for "what am I missing about X?", "I'm new to X, help me plan Y", "blind spot pass"                           |
+| [`brainstorm`](plugins/just-enough/skills/brainstorm/SKILL.md) | Interviews you, challenges the premise, right-sizes the goal into slices, decides which docs (PRD → design → spec) are worth writing, then writes them. No plan layer.                                                                                                                      | Only when you call it: `/just-enough:brainstorm <goal>`                                                                                      |
+| [`build`](plugins/just-enough/skills/build/SKILL.md)           | Builds a spec in a fresh session. Derives units from the spec (one line each: name, files, dependencies, check), coordinates subagents in waves, has tests written first, runs a gate after each wave, triages failures, and keeps `## Progress` in the spec so a later session can resume. | Only when you call it: `/just-enough:build <spec path>`                                                                                      |
+| [`bug-fix`](plugins/just-enough/skills/bug-fix/SKILL.md)       | Reproduces the bug on the real surface before any edit, and shows a regression test failing before the fix. `build` uses its rules for a bug that its tests miss.                                                                                                                           | When you call it, or on its own for "fix this bug", "X prints the wrong value", "this test fails", or a pasted error with a request to fix it |
+| [`unknown`](plugins/just-enough/skills/unknown/SKILL.md)       | A blind-spot pass before you decide something in a domain new to you. Names the few terms and decisions you didn't know to ask about, shows what a good result looks like, offers contrasting directions, then hands off.                                                                   | When you call it, or on its own for "what am I missing about X?", "I'm new to X, help me plan Y", "blind spot pass"                           |
 
 ## How it works
 
@@ -186,13 +187,21 @@ precise terms for vaguer words. To use it, add it to your `CLAUDE.md`:
   > Use one term for one concept. Keep technical terms, code names and my own words
   > as they are: never swap a precise term for a simpler word that means something
   > else. Use a longer sentence when it keeps a cause next to its effect.
+- **Code that explains itself.** A docstring at the top of every file repeats what
+clear names and structure already say, and it goes stale when the code changes.
+An agent that reads only the docstring can trust a summary that is no longer true.
+To use it, add it to your `CLAUDE.md`:
+  > Do not add a docstring or header comment at the top of a code file unless it
+  > says something the code cannot, such as why the file exists or a non-obvious
+  > constraint. Make the code readable through names and structure instead. When
+  > you need to know what code does, read the code, not only its docstring.
 
 ## Roadmap
 
 Today the harness is built and evaluated on Claude only. The skills are plain
 `SKILL.md` files, so other tools may be able to load them, but none has been tried.
-One `skills/` folder stays the source, and a tool gets its own plugin manifest only
-after the skills have been run in it.
+One folder, `plugins/just-enough/skills/`, stays the source, and a tool gets its own
+plugin manifest only after the skills have been run in it.
 
 | Stage | Work                                                             | What it lets us say |
 | ----- | ---------------------------------------------------------------- | ------------------- |
@@ -206,7 +215,7 @@ after the skills have been run in it.
 This harness builds on ideas from other harnesses and engineers, many of which are
 great at what they do.
 
-### Ideas from Anthropic engineers
+### Ideas from recent talks
 
 Three recent [AI Engineer](https://ai.engineer) talks make the same argument from the
 inside: the harness should shrink as models improve, and what is left should be
