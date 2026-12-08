@@ -22,6 +22,28 @@ Claude Code 2.1.337 in iterations 9, 12 and 13. LLM judges use haiku. "Effort" i
 with `CLAUDE_CODE_EFFORT_LEVEL`; the traces do not record it, so it is not verified.
 Configs (model and effort) are never averaged or summed together.
 
+### Summary
+
+| Skill                           | Model, effort      | Cases × runs | With plugin | Without  | Gain  |
+| ------------------------------- | ------------------ | ------------ | ----------- | -------- | ----- |
+| `brainstorm`                    | Opus 5.5, default  | 13 × 3       | **0.98**    | 0.62     | +0.36 |
+| `build`                         | Sonnet 5.5, medium | 3 × 3        | **0.98**    | 0.48     | +0.50 |
+| `build`                         | Sonnet 5.5, high   | 3 × 3        | **0.97**    | 0.54     | +0.43 |
+| `bug-fix`                       | Opus 5.5, medium   | 6 × 3        | **0.96**    | 0.61     | +0.35 |
+| `bug-fix`                       | Sonnet 5.5, medium | 6 × 3        | **1.00**    | 0.53     | +0.47 |
+| `bug-fix`                       | Sonnet 5.5, high   | 6 × 3        | **1.00**    | 0.62     | +0.38 |
+| `unknown`, HIPAA notes          | Opus 5.5, medium   | 1 × 3        | **0.60**    | 0.33     | +0.27 |
+| `unknown`, email deliverability | Opus 5.5, medium   | 1 × 3        | 0.87        | **1.00** | −0.13 |
+
+- For `unknown`, the score counts only the five planted unknowns (the key facts the
+answer must name). On email deliverability the run without the plugin did better;
+the cap of 3 to 5 unknowns may be the cause. Two cases are too few to judge it.
+- 3 runs per case shows large effects. A difference of about ±0.1 on one case can be
+noise.
+- Effort was set with `CLAUDE_CODE_EFFORT_LEVEL`; the traces do not record it.
+- Each skill is tested on the model and effort most people use for that work, not on
+every config. See [Which models we test, and why](../evals/README.md#which-models-we-test-and-why).
+
 ### `brainstorm`
 
 | Iteration | Date (UTC) | Model | Cases | With | Without | Gain | Runs fully passed (with) | Cost | Time |
@@ -30,6 +52,13 @@ Configs (model and effort) are never averaged or summed together.
 
 The per-case table is under [iteration 11](#iteration-11-brainstorm-suite-redesigned-around-its-top-use-cases).
 The time is an estimate: the run also held the `bug-fix` and `build` cases.
+
+Since iteration 13, `brainstorm` and `build` run only when called
+(`disable-model-invocation: true`), and every eval prompt for them starts with
+`/lean-harness:brainstorm` or `/lean-harness:build`. The skills' rules did not change,
+so the scores above were not rerun. They were measured with plain prompts, where the
+model chose to load the skill. The two routing cases that checked `brainstorm` fires on
+its own (`route-grill-me`, `route-lets-plan`) were removed.
 
 ### `build`
 

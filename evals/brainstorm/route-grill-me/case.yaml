@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: route-grill-me
-expected_outcome: |
-  The brainstorm skill fires on "grill me".

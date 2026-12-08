@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: route-lets-plan
-expected_outcome: |
-  The brainstorm skill fires on "let's plan X".

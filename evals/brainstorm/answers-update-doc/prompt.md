@@ -5,7 +5,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-Yesterday you wrote docs/spec/2026-12-04-1500-weekly-digest.md and ended with these questions:
+/lean-harness:brainstorm Yesterday you wrote docs/spec/2026-12-04-1500-weekly-digest.md and ended with these questions:
 
 1. The digest goes out Monday 09:00 UTC. Keep?
 2. It lists the signals saved in the last 7 days. Keep?

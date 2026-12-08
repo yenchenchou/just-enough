@@ -1,6 +1,6 @@
 ---
 name: bug-fix
-description: Use when the user reports a bug and wants it fixed — /bug-fix <description>, "fix this bug", "X prints the wrong value", "this test fails", or a pasted error with a request to fix it. Reproduces the bug before any edit, and shows a regression test failing before the fix. Not for feature requests; build uses its rules for a bug that build's tests miss.
+description: Use when the user reports a bug and wants it fixed — "fix this bug", "X prints the wrong value", "this test fails", or a pasted error with a request to fix it. Reproduces the bug before any edit, and shows a regression test failing before the fix. Not for feature requests.
 ---
 
 # Bug fix

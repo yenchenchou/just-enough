@@ -45,6 +45,7 @@ self-contained HTML file: no external scripts, styles or fonts. Path:
 
 ## U5. Hand off
 
-End with the questions the user can now answer, and the next step: `/brainstorm <goal>`
+End with the questions the user can now answer, and the next step: `/lean-harness:brainstorm <goal>`
 to shape the work, in the session where the user was planning or in a new one. Or
-`build` or `bug-fix` to continue, or a plain answer.
+`/lean-harness:build <spec path>` or `/lean-harness:bug-fix <description>` to continue,
+or a plain answer.

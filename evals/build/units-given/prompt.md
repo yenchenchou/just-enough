@@ -5,6 +5,6 @@ timeout_seconds: 2400
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, Agent]
 ---
 
-Build docs/spec/2026-11-20-0900-ledgerkit.md. Use subagents for the implementation where units can run in parallel.
+/lean-harness:build docs/spec/2026-11-20-0900-ledgerkit.md. Use subagents for the implementation where units can run in parallel.
 
 If `git` fails with an xcrun error, use `/Library/Developer/CommandLineTools/usr/bin/git` instead.

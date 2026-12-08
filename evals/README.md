@@ -64,7 +64,7 @@ messages refer to it. The "Plain name" column says what the case is.
 | `rfc-stops-after-design` | Design needs review | Writes the design as an RFC and stops; no spec yet | A spec before review is wasted work |
 | `unrelated-slices` | Three unrelated reports | No design doc, no shared helper, one spec | Do not invent coupling |
 | `thin-request-coach` | Request too thin | Says what a good request includes, then asks | Teaches the user to ask better next time |
-| `route-*` (4 cases) | Does the right skill fire? | "grill me" and "let's plan" fire `brainstorm`; a bug report and a new-domain question do not | The description decides when the skill loads |
+| `route-*` (2 cases) | Does the right skill fire on its own? | A bug report fires `bug-fix`; a new-domain question fires `unknown` | `brainstorm` and `build` run only when called, so only these two descriptions decide when a skill loads |
 | `unknown-*` (3 cases) | Suggest `unknown` from `brainstorm` | Tried in iteration 13, not shipped | Kept as a record of a failed rule |
 
 ### `build`
@@ -114,7 +114,7 @@ claude plugin eval . -j 4 --scaffold --trust-plugin \
   author-supplied bash, so read it first.
 - A plain `claude plugin eval .` runs every suite. Pick with `--tag` or `--case`
   (`--case` takes one glob, not a `{a,b}` list).
-- Tags: `bs-core` (9 cases, every iteration), `bs-edge` (4), `bs-routing` (4, run
+- Tags: `bs-core` (9 cases, every iteration), `bs-edge` (4), `bs-routing` (2, run
   with `--ablation none`), `build-sonnet` (3), `build-suite` (5), `units-outcome` (2),
   `bug-fix` (6), `unknown-suite` (2). `skill-creator` picks the task cases of every
   suite.

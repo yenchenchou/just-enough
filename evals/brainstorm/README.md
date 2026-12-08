@@ -6,7 +6,7 @@ Three tiers. Pick one with `--tag`.
 |---|---|---|---|
 | Core | `bs-core` | Every iteration | The top use cases of the skill |
 | Edge | `bs-edge` | When the matching part of SKILL.md changes | Repo conventions and rare paths |
-| Routing | `bs-routing` | When the skill `description` changes | Does the right skill fire |
+| Routing | `bs-routing` | When a `bug-fix` or `unknown` `description` changes | Does the right skill fire on its own |
 
 ```bash
 claude plugin eval . -j 4 --scaffold --trust-plugin \
@@ -33,10 +33,8 @@ claude plugin eval . -j 4 --trust-plugin --allow-tools Read Glob Grep Skill \
 | edge | `rfc-stops-after-design` | An RFC stops after the design, no spec | — |
 | edge | `unrelated-slices` | Unrelated slices: no design doc, no shared part | — |
 | edge | `thin-request-coach` | A thin request: coach before asking | — |
-| routing | `route-grill-me` | "grill me …" fires brainstorm | — |
-| routing | `route-lets-plan` | "let's plan …" fires brainstorm | — |
-| routing | `route-bug-report` | A bug report does not fire brainstorm | — |
-| routing | `route-new-domain` | "I'm new to X, what am I missing?" does not fire brainstorm | — |
+| routing | `route-bug-report` | A bug report fires bug-fix | — |
+| routing | `route-new-domain` | "I'm new to X, what am I missing?" fires unknown | — |
 
 ## Coverage of SKILL.md
 
@@ -71,5 +69,5 @@ A rule with no grader is listed on purpose, with the reason.
 | 6. Model size | `large-goal-slices/08` |
 | 6. Hand off to `build` in a fresh session | `spec-for-build/09` only, on purpose: users are expected to know it |
 | 8. Starting the next slice | `next-slice/01–06` |
-| Description: triggers | `route-*` |
+| `disable-model-invocation`: runs only when called | none: every case starts with `/lean-harness:brainstorm` |
 | No code from a docs request | `*/no-code` graders |

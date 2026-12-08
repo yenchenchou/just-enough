@@ -1,6 +1,7 @@
 ---
 name: build
-description: Use when the user wants a spec built or a build continued — "build docs/spec/…", "implement this spec", "continue the build", or /build <spec path>. Derives Units from the spec, coordinates subagents in waves, writes tests first, gates every wave, triages failures, and keeps Progress in the spec so a new session can resume.
+description: Build a spec, or continue a build, from its path. Derives Units from the spec, coordinates subagents in waves, writes tests first, gates every wave, triages failures, and keeps Progress in the spec so a new session can resume.
+disable-model-invocation: true
 ---
 
 # Build
@@ -84,7 +85,7 @@ A subagent's report is not evidence. You run the checks.
 | The spec is wrong, ambiguous or contradicts itself | The user | Stop the units that depend on it. Write the question with a recommended answer under Open questions, and ask. |
 | Integration: unit checks pass, an older test fails | You find the cause, the implementer fixes it | Find the unit whose removal fixes the older test, without discarding work. That unit has a code bug. |
 | An implementer went outside Touches | You revert those paths | If the change was needed, fix Touches in the spec and note it. |
-| A bug the tests miss: a real-surface check fails while the tests pass, the reviewer finds a bug, or an older test fails and the cause is not clear | You reproduce it, a test-writer writes the regression test, an implementer fixes it | Follow the `bug-fix` skill's rules with build's roles. You run the failing command on the real surface and write it and its output in Progress. A fresh test-writer writes a regression test; you run it and see it fail; commit it alone (`test: reproduce <bug>`). The implementer then fixes it, and the gate runs again. |
+| A bug the tests miss: a real-surface check fails while the tests pass, the reviewer finds a bug, or an older test fails and the cause is not clear | You reproduce it, a test-writer writes the regression test, an implementer fixes it | Reproduce before any edit, and see the regression test fail before the fix. You run the failing command on the real surface and write it and its output in Progress. A fresh test-writer writes a regression test; you run it and see it fail; commit it alone (`test: reproduce <bug>`). The implementer then fixes it, and the gate runs again. |
 
 An inconclusive check is a fail: it did not run, ran against the wrong thing, or its
 output does not show pass or fail. Tick a unit only after you ran its check.

@@ -12,7 +12,8 @@ a new product area gets a PRD, a design doc and specs, split into smaller slices
 are built one at a time. It never writes a step-by-step plan, and it keeps a rule only
 if a with/without eval shows the model needs it.
 
-Four skills, with about 2 KB of descriptions loaded up front. Install it as is, or use
+Four skills. `brainstorm` and `build` run only when you call them, so only about
+0.8 KB of descriptions is loaded up front. Install it as is, or use
 it as the start of your own harness.
 
 ## Why it exists
@@ -49,8 +50,8 @@ On Claude Code older than 2.1.275, use two steps:
 /plugin install lean-harness@lean-harness
 ```
 
-If you also keep a copy at `~/.claude/skills/brainstorm/`, remove it after you install
-the plugin. Two copies with the same description compete for the trigger.
+If you also keep your own copies of these skills in `~/.claude/skills/`, remove them
+after you install the plugin. Two copies with the same description compete for the trigger.
 
 ## Quick start
 
@@ -70,12 +71,12 @@ For a bug in working code, run `/lean-harness:bug-fix <description>`.
 
 ## Skills
 
-| Skill                                      | What it does                                                                                                                                                                                                                                                                                | Also triggers on                                                                                                            |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| [`brainstorm`](skills/brainstorm/SKILL.md) | Interviews you, challenges the premise, right-sizes the goal into slices, decides which docs (PRD → design → spec) are worth writing, then writes them. No plan layer.                                                                                                                      | "brainstorm X", "help me think through X", "grill me", "let's plan X", or a request for a PRD, RFC, ADR, design doc or spec |
-| [`build`](skills/build/SKILL.md)           | Builds a spec in a fresh session. Derives units from the spec (one line each: name, files, dependencies, check), coordinates subagents in waves, has tests written first, runs a gate after each wave, triages failures, and keeps `## Progress` in the spec so a later session can resume. | Called with a spec path                                                                                                     |
-| [`bug-fix`](skills/bug-fix/SKILL.md)       | Reproduces the bug on the real surface before any edit, and shows a regression test failing before the fix. `build` uses its rules for a bug that its tests miss.                                                                                                                           | "fix this bug", "X prints the wrong value", "this test fails", or a pasted error with a request to fix it                   |
-| [`unknown`](skills/unknown/SKILL.md)       | A blind-spot pass before you decide something in a domain new to you. Names the few terms and decisions you didn't know to ask about, shows what a good result looks like, offers contrasting directions, then hands off.                                                                   | "what am I missing about X?", "I'm new to X, help me plan Y", "blind spot pass"                                             |
+| Skill                                      | What it does                                                                                                                                                                                                                                                                                | When it runs                                                                                                                                  |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`brainstorm`](skills/brainstorm/SKILL.md) | Interviews you, challenges the premise, right-sizes the goal into slices, decides which docs (PRD → design → spec) are worth writing, then writes them. No plan layer.                                                                                                                      | Only when you call it: `/lean-harness:brainstorm <goal>`                                                                                      |
+| [`build`](skills/build/SKILL.md)           | Builds a spec in a fresh session. Derives units from the spec (one line each: name, files, dependencies, check), coordinates subagents in waves, has tests written first, runs a gate after each wave, triages failures, and keeps `## Progress` in the spec so a later session can resume. | Only when you call it: `/lean-harness:build <spec path>`                                                                                      |
+| [`bug-fix`](skills/bug-fix/SKILL.md)       | Reproduces the bug on the real surface before any edit, and shows a regression test failing before the fix. `build` uses its rules for a bug that its tests miss.                                                                                                                           | When you call it, or on its own for "fix this bug", "X prints the wrong value", "this test fails", or a pasted error with a request to fix it |
+| [`unknown`](skills/unknown/SKILL.md)       | A blind-spot pass before you decide something in a domain new to you. Names the few terms and decisions you didn't know to ask about, shows what a good result looks like, offers contrasting directions, then hands off.                                                                   | When you call it, or on its own for "what am I missing about X?", "I'm new to X, help me plan Y", "blind spot pass"                           |
 
 ## How it works
 
@@ -131,27 +132,8 @@ checks passed, averaged over 3 runs per case. The full method is in
   <img alt="Eval scores with and without the plugin. With the plugin: brainstorm 0.98 vs 0.62, build 0.98 vs 0.48 and 0.97 vs 0.54, bug-fix 0.96 to 1.00 vs 0.53 to 0.62. unknown is mixed: 0.60 vs 0.33 on one case, 0.87 vs 1.00 on the other." src=".github/readme/results-light.svg" width="820">
 </picture>
 
-| Skill                           | Model, effort      | Cases × runs | With plugin | Without  | Gain  |
-| ------------------------------- | ------------------ | ------------ | ----------- | -------- | ----- |
-| `brainstorm`                    | Opus 5.5, default  | 13 × 3       | **0.98**    | 0.62     | +0.36 |
-| `build`                         | Sonnet 5.5, medium | 3 × 3        | **0.98**    | 0.48     | +0.50 |
-| `build`                         | Sonnet 5.5, high   | 3 × 3        | **0.97**    | 0.54     | +0.43 |
-| `bug-fix`                       | Opus 5.5, medium   | 6 × 3        | **0.96**    | 0.61     | +0.35 |
-| `bug-fix`                       | Sonnet 5.5, medium | 6 × 3        | **1.00**    | 0.53     | +0.47 |
-| `bug-fix`                       | Sonnet 5.5, high   | 6 × 3        | **1.00**    | 0.62     | +0.38 |
-| `unknown`, HIPAA notes          | Opus 5.5, medium   | 1 × 3        | **0.60**    | 0.33     | +0.27 |
-| `unknown`, email deliverability | Opus 5.5, medium   | 1 × 3        | 0.87        | **1.00** | −0.13 |
-
-- For `unknown`, the score counts only the five planted unknowns (the key facts the
-answer must name). On email deliverability the run without the plugin did better;
-the cap of 3 to 5 unknowns may be the cause. Two cases are too few to judge it.
-- 3 runs per case shows large effects. A difference of about ±0.1 on one case can be
-noise.
-- Effort was set with `CLAUDE_CODE_EFFORT_LEVEL`; the traces do not record it.
-- Each skill is tested on the model and effort most people use for that work, not on
-every config. See [Which models we test, and why](evals/README.md#which-models-we-test-and-why).
-- Per-case scores, costs and what changed between runs:
-[experiments/README.md](experiments/README.md).
+Per-case scores, costs, and the table of results with notes are in
+[experiments/README.md](experiments/README.md#results-by-skill).
 
 ## Fit and limits
 
